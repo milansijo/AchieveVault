@@ -18,8 +18,10 @@ public class FileEncryptionUtil {
     private static byte[] getSecretKey() {
         String base64Key = System.getenv("ACHIEVEVAULT_ENCRYPTION_KEY");
         if (base64Key == null || base64Key.trim().isEmpty()) {
-            // Fallback for local development to prevent crashes
-            base64Key = "QWNoaWV2ZVZhdWx0RGV2S2V5MTIzNDU2Nzg5MDEyMzQ=";
+            throw new IllegalStateException(
+                "FATAL: ACHIEVEVAULT_ENCRYPTION_KEY environment variable is not set. " +
+                "Set it in Tomcat's setenv.bat (local) or AWS Environment Properties (production)."
+            );
         }
         return Base64.getDecoder().decode(base64Key);
     }

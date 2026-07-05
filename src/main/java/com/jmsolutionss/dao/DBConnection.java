@@ -20,14 +20,20 @@ public class DBConnection {
             URL = dbUrl;
         }
 
-        if (dbUser == null || dbUser.trim().isEmpty() || dbPassword == null || dbPassword.trim().isEmpty()) {
-            System.err.println("WARNING: DB_USER and DB_PASSWORD environment variables are missing. Falling back to default root credentials for local development.");
-            USER = "root";
-            PASSWORD = "root";
-        } else {
-            USER = dbUser;
-            PASSWORD = dbPassword;
+        if (dbUser == null || dbUser.trim().isEmpty()) {
+            throw new IllegalStateException(
+                "FATAL: DB_USER environment variable is not set. " +
+                "Set it in Tomcat's setenv.bat (local) or AWS Environment Properties (production)."
+            );
         }
+        if (dbPassword == null) {
+            throw new IllegalStateException(
+                "FATAL: DB_PASSWORD environment variable is not set. " +
+                "Set it in Tomcat's setenv.bat (local) or AWS Environment Properties (production)."
+            );
+        }
+        USER = dbUser;
+        PASSWORD = dbPassword;
     }
 
     public static Connection getConnection() throws SQLException {
