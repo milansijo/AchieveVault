@@ -1,0 +1,67 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+    <%@ taglib uri="jakarta.tags.core" prefix="c" %>
+        <jsp:include page="includes/header.jsp" />
+        <jsp:include page="includes/sidebar.jsp" />
+
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 main-content pb-5">
+
+            <div
+                class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-4 border-bottom">
+                <div>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb mb-1 small text-muted">
+                            <li class="breadcrumb-item"><a href="goals" class="text-decoration-none">Goals</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Edit Goal</li>
+                        </ol>
+                    </nav>
+                    <h1 class="h2 fw-bold" style="color: var(--jm-dark-blue);">Edit Goal</h1>
+                </div>
+            </div>
+
+            <div class="card p-4 border-0 shadow-sm mx-auto" style="max-width: 600px;">
+                <form action="goals" method="POST">
+    <input type="hidden" name="csrf_token" value="${sessionScope.csrfToken}">
+                    <input type="hidden" name="action" value="update">
+                    <input type="hidden" name="id" value="${goal.id}">
+
+                    <div class="mb-3">
+                        <label for="name" class="form-label fw-semibold small text-dark">Goal Name <span
+                                class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="name" name="name" value="${goal.name}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="targetMilestone" class="form-label fw-semibold small text-dark">Target Milestone
+                            <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="targetMilestone" name="targetMilestone"
+                            value="${goal.targetMilestone}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="categoryId" class="form-label fw-semibold small text-dark">Related Category <span
+                                class="text-danger">*</span></label>
+                        <select class="form-select" id="categoryId" name="categoryId" required>
+                            <c:forEach var="c" items="${categories}">
+                                <option value="${c.id}" ${goal.categoryId==c.id ? 'selected' : '' }>${c.name}</option>
+                            </c:forEach>
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="targetDate" class="form-label fw-semibold small text-dark">Target Deadline <span
+                                class="text-danger">*</span></label>
+                        <input type="date" class="form-control" id="targetDate" name="targetDate"
+                            value="${goal.targetDate}" required>
+                    </div>
+
+                    <hr class="text-muted mb-4">
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <a href="goals" class="btn btn-light border px-4">Cancel</a>
+                        <button type="submit" class="btn btn-primary px-4 fw-semibold">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </main>
+
+        <jsp:include page="includes/footer.jsp" />
