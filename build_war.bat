@@ -31,7 +31,7 @@ del sources.txt
 REM 6. Package as WAR file
 echo Packaging %APP_NAME%.war...
 cd "%BUILD_DIR%"
-jar -cvf ..\%APP_NAME%.war * > nul
+"C:\Program Files\Java\jdk-25.0.2\bin\jar.exe" -cvf ..\%APP_NAME%.war * > nul
 cd ..
 
 echo ==============================================
