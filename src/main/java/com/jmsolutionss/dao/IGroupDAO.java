@@ -35,4 +35,7 @@ public interface IGroupDAO {
     // Export Reports
     List<com.jmsolutionss.models.PointsSummaryDTO> getPointsSummaryForGroup(String groupId);
     List<com.jmsolutionss.models.RejectedAchievementDTO> getRejectedAchievementsForGroup(String groupId);
+
+    // Institution Metrics
+    java.util.Map<String, Integer> getGroupCountsByInstitution();
 }

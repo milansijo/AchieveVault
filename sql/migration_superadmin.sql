@@ -84,20 +84,12 @@ CREATE TABLE IF NOT EXISTS activity_point_log (
     FOREIGN KEY (admin_user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
--- 7. Insert a test super_admin account
--- Password: admin123 (in production, hash this!)
-INSERT INTO users (id, name, email, password, role, institution, department, is_active)
-VALUES (
-    UUID(),
-    'Super Admin',
-    'superadmin@achievevault.com',
-    'admin123',
-    'super_admin',
-    'Saintgits',
-    'Administration',
-    TRUE
-)
-ON DUPLICATE KEY UPDATE role = 'super_admin';
+-- 7. Create the initial super_admin account manually using a PBKDF2-SHA256 hash
+-- Do NOT store plaintext passwords in SQL migrations.
+-- Generate a hash using com.jmsolutionss.utils.PasswordUtils.hashPassword("<strong-password>")
+-- and run:
+-- INSERT INTO users (id, name, email, password, role, institution, department, is_active)
+-- VALUES (UUID(), 'Super Admin', 'superadmin@yourdomain.com', '<pbkdf2-hash>', 'super_admin', NULL, NULL, TRUE);
 
 -- Verify
 SELECT '--- Migration Complete ---' AS status;

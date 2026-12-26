@@ -293,7 +293,7 @@ public class PointRuleDAO implements IPointRuleDAO {
         sb.append("WHERE student_u.institution = ? ");
 
         if (department != null && !department.isEmpty()) {
-            sb.append("AND student_u.department = ? ");
+            sb.append("AND (student_u.department = ? OR d.name = ? OR student_u.department = (SELECT name FROM departments WHERE CAST(id AS CHAR) = ? LIMIT 1)) ");
         }
         if (groupId != null && !groupId.isEmpty()) {
             sb.append("AND sg.id = ? ");
@@ -321,6 +321,8 @@ public class PointRuleDAO implements IPointRuleDAO {
             String groupId, String adminUserId, Boolean overriddenOnly, String dateFrom, String dateTo) throws SQLException {
         stmt.setString(idx++, institution);
         if (department != null && !department.isEmpty()) {
+            stmt.setString(idx++, department);
+            stmt.setString(idx++, department);
             stmt.setString(idx++, department);
         }
         if (groupId != null && !groupId.isEmpty()) {

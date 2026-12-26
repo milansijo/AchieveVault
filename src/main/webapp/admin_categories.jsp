@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib uri="jakarta.tags.core" prefix="c" %>
+<%@ taglib uri="jakarta.tags.functions" prefix="fn" %>
 <jsp:include page="includes/header.jsp" />
 <jsp:include page="includes/sidebar.jsp" />
 
@@ -95,7 +96,7 @@
         <c:when test="${param.error == 'update_failed'}">Failed to update category.</c:when>
         <c:when test="${param.error == 'delete_failed'}">Failed to delete category (it may be in use).</c:when>
         <c:when test="${param.error == 'unauthorized'}">You are not authorized to modify this category.</c:when>
-        <c:otherwise>${param.error}</c:otherwise>
+        <c:otherwise>${fn:escapeXml(param.error)}</c:otherwise>
       </c:choose>
       <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
     </div>
@@ -141,7 +142,7 @@
               <c:otherwise>
                 <c:forEach var="cat" items="${categories}">
                   <tr>
-                    <td class="px-4 py-3 fw-semibold text-dark">${cat.name}</td>
+                    <td class="px-4 py-3 fw-semibold text-dark">${fn:escapeXml(cat.name)}</td>
                     <td class="px-4 py-3">
                       <c:choose>
                         <c:when test="${cat.type == 'academic'}"><span class="badge bg-primary bg-opacity-10 text-primary">Academic</span></c:when>
@@ -151,7 +152,7 @@
                       </c:choose>
                     </td>
                     <td class="px-4 py-3 text-center">
-                      <i class="bi ${cat.icon} fs-5 text-muted"></i>
+                      <i class="bi ${fn:escapeXml(cat.icon)} fs-5 text-muted"></i>
                     </td>
                     <td class="px-4 py-3 text-end">
                       <div class="d-flex justify-content-end gap-1">
@@ -207,7 +208,7 @@
                           <div class="modal-body">
                             <div class="mb-3">
                               <label class="form-label fw-semibold">Category Name <span class="text-danger">*</span></label>
-                              <input type="text" class="form-control" name="name" value="${cat.name}" required>
+                              <input type="text" class="form-control" name="name" value="${fn:escapeXml(cat.name)}" required>
                             </div>
                             <div class="mb-3">
                               <label class="form-label fw-semibold">Achievement Type <span class="text-danger">*</span></label>
@@ -222,7 +223,7 @@
                               <div class="icon-picker-grid">
                                 <c:forEach var="iconClass" items="${iconList}">
                                   <div class="icon-picker-item">
-                                    <input type="radio" name="icon" id="edit_icon_${cat.id}_${iconClass}" value="${iconClass}" ${cat.icon == iconClass || (empty cat.icon && iconClass == 'bi-tag') ? 'checked' : ''} required>
+                                    <input type="radio" name="icon" id="edit_icon_${cat.id}_${iconClass}" value="${iconClass}" ${fn:escapeXml(cat.icon == iconClass || (empty cat.icon && iconClass == 'bi-tag') ? 'checked' : '')} required>
                                     <label for="edit_icon_${cat.id}_${iconClass}" title="${iconClass}">
                                       <i class="bi ${iconClass} fs-5"></i>
                                     </label>

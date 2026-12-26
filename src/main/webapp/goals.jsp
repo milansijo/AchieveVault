@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
     <%@ taglib uri="jakarta.tags.core" prefix="c" %>
+<%@ taglib uri="jakarta.tags.functions" prefix="fn" %>
         <jsp:include page="includes/header.jsp" />
         <jsp:include page="includes/sidebar.jsp" />
 
@@ -24,7 +25,7 @@
                                     <div class="card-body">
                                         <div class="d-flex justify-content-between align-items-start mb-3">
                                             <div class="badge bg-light text-dark border"><i
-                                                    class="bi ${g.category != null ? g.category.icon : 'bi-tag'} me-1"></i> ${g.category != null ? g.category.name : 'Uncategorized'}</div>
+                                                    class="bi ${fn:escapeXml(g.category != null ? g.category.icon : 'bi-tag')} me-1"></i> ${fn:escapeXml(g.category != null ? g.category.name : 'Uncategorized')}</div>
                                             <div class="dropdown">
                                                 <button
                                                     class="btn btn-sm btn-link text-muted p-0 text-decoration-none dropdown-toggle"
@@ -40,10 +41,17 @@
                                                                 data-bs-target="#progressModal${g.id}"><i
                                                                     class="bi bi-arrow-up-circle me-2 text-info"></i>
                                                                 Update Progress</a></li>
-                                                        <li><a class="dropdown-item"
-                                                                href="goals?action=complete&id=${g.id}"><i
-                                                                    class="bi bi-check-circle me-2 text-success"></i>
-                                                                Mark Complete</a></li>
+                                                        <li>
+                                                            <form action="goals" method="POST" class="m-0">
+                                                                <input type="hidden" name="csrf_token" value="${sessionScope.csrfToken}">
+                                                                <input type="hidden" name="action" value="complete">
+                                                                <input type="hidden" name="id" value="${g.id}">
+                                                                <button type="submit" class="dropdown-item">
+                                                                    <i class="bi bi-check-circle me-2 text-success"></i>
+                                                                    Mark Complete
+                                                                </button>
+                                                            </form>
+                                                        </li>
                                                     </c:if>
                                                     <li>
                                                         <hr class="dropdown-divider">
@@ -57,9 +65,9 @@
 
                                         <h5
                                             class="card-title fw-bold mb-1 ${g.completed ? 'text-muted text-decoration-line-through' : ''}">
-                                            ${g.name}</h5>
+                                            <c:out value="${g.name}" /></h5>
                                         <p class="card-text text-muted small mb-3">Target:
-                                            <strong>${g.targetMilestone}</strong></p>
+                                            <strong><c:out value="${g.targetMilestone}" /></strong></p>
 
                                         <div class="mb-2 d-flex justify-content-between small">
                                             <span class="fw-semibold">Progress</span>
@@ -121,7 +129,12 @@
                                             </div>
                                             <div class="modal-footer border-top-0 pt-0">
                                                 <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Cancel</button>
-                                                <a href="goals?action=delete&id=${g.id}" class="btn btn-danger">Yes, Delete It</a>
+                                                <form action="goals" method="POST" class="d-inline">
+                                                    <input type="hidden" name="csrf_token" value="${sessionScope.csrfToken}">
+                                                    <input type="hidden" name="action" value="delete">
+                                                    <input type="hidden" name="id" value="${g.id}">
+                                                    <button type="submit" class="btn btn-danger">Yes, Delete It</button>
+                                                </form>
                                             </div>
                                         </div>
                                     </div>

@@ -52,6 +52,7 @@ public class GroupDAO implements IGroupDAO {
         u.setProfileCompleteness(rs.getInt("profile_completeness"));
         u.setCreatedAt(rs.getTimestamp("created_at"));
         try { u.setAdmissionNumber(rs.getString("admission_number")); } catch (SQLException ignored) {}
+        try { u.setRegisterNumber(rs.getString("register_number")); } catch (SQLException ignored) {}
         try { u.setActive(rs.getBoolean("is_active")); } catch (SQLException ignored) { u.setActive(true); }
         return u;
     }

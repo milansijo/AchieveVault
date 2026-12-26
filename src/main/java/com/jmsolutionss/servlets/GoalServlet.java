@@ -54,12 +54,6 @@ public class GoalServlet extends HttpServlet {
                 case "edit":
                     showEditForm(request, response, user);
                     break;
-                case "delete":
-                    deleteGoal(request, response);
-                    break;
-                case "complete":
-                    markGoalComplete(request, response, user.getId());
-                    break;
                 default:
                     listGoals(request, response, user.getId());
                     break;
@@ -87,6 +81,10 @@ public class GoalServlet extends HttpServlet {
             updateGoal(request, response, user.getId());
         } else if ("updateProgress".equals(action)) {
             updateProgress(request, response, user.getId());
+        } else if ("complete".equals(action)) {
+            markGoalComplete(request, response, user.getId());
+        } else if ("delete".equals(action)) {
+            deleteGoal(request, response);
         } else {
             response.sendRedirect("goals");
         }

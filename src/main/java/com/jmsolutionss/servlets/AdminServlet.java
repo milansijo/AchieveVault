@@ -165,6 +165,25 @@ public class AdminServlet extends HttpServlet {
                 return;
             }
 
+            // Workflow guard: teachers act only on 'pending' items from students in their own
+            // groups; academic admins act only on items a teacher has 'forwarded'. Without this,
+            // an admin could approve an item that never went through teacher review, and either
+            // role could change items that were already rejected or approved.
+            String currentStatus = targetAchievement.getStatus();
+            String requiredStatus = role.equals("teacher") ? "pending" : "forwarded";
+            if (!requiredStatus.equals(currentStatus)) {
+                response.sendRedirect(request.getContextPath() + "/admin/achievements?error=invalid_status");
+                return;
+            }
+            if (role.equals("teacher")) {
+                boolean managesStudent = groupDAO.getStudentsByTeacherId(user.getId()).stream()
+                        .anyMatch(s -> s.getId().equals(targetAchievement.getUserId()));
+                if (!managesStudent) {
+                    response.sendRedirect(request.getContextPath() + "/admin/achievements?error=access");
+                    return;
+                }
+            }
+
             String newStatus = null;
 
             if (role.equals("teacher")) {

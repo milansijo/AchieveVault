@@ -1,3 +1,4 @@
+<%@ taglib uri="jakarta.tags.functions" prefix="fn" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
     <jsp:include page="includes/header.jsp" />
     <jsp:include page="includes/sidebar.jsp" />
@@ -27,7 +28,7 @@
                 <div class="mb-3">
                     <label for="name" class="form-label fw-semibold small text-dark">Category Name <span
                             class="text-danger">*</span></label>
-                    <input type="text" class="form-control" id="name" name="name" value="${category.name}" required>
+                    <input type="text" class="form-control" id="name" name="name" value="${fn:escapeXml(category.name)}" required>
                 </div>
 
                 <div class="mb-3">
@@ -45,8 +46,8 @@
                 <div class="mb-4">
                     <label for="icon" class="form-label fw-semibold small text-dark">Icon / Label</label>
                     <div class="input-group">
-                        <span class="input-group-text bg-white"><i class="bi ${category.icon}"></i></span>
-                        <input type="text" class="form-control" id="icon" name="icon" value="${category.icon}">
+                        <span class="input-group-text bg-white"><i class="bi ${fn:escapeXml(category.icon)}"></i></span>
+                        <input type="text" class="form-control" id="icon" name="icon" value="${fn:escapeXml(category.icon)}">
                     </div>
                 </div>
 

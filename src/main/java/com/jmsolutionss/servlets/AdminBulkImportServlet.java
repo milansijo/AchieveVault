@@ -119,6 +119,14 @@ public class AdminBulkImportServlet extends HttpServlet {
             return;
         }
 
+        // Defence in depth: CsrfFilter also validates this token for multipart/form-data requests
+        String sessionToken = (String) session.getAttribute("csrfToken");
+        String requestToken = request.getParameter("csrf_token");
+        if (sessionToken == null || !sessionToken.equals(requestToken)) {
+            response.sendError(HttpServletResponse.SC_FORBIDDEN, "Invalid or missing CSRF token");
+            return;
+        }
+
         String type = request.getParameter("type");
         if (!"student".equals(type) && !"teacher".equals(type)) {
             response.sendRedirect("bulk-import?error=Invalid import type");

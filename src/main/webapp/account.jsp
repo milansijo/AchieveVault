@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
     <%@ taglib uri="jakarta.tags.core" prefix="c" %>
+<%@ taglib uri="jakarta.tags.functions" prefix="fn" %>
         <jsp:include page="includes/header.jsp" />
         <jsp:include page="includes/sidebar.jsp" />
 
@@ -99,7 +100,7 @@
                                             <div id="avatarPreview"
                                                  class="d-flex align-items-center justify-content-center bg-primary bg-opacity-10 w-100 h-100">
                                                 <span class="fw-bold" style="font-size: 3rem; color: var(--cb-primary);">
-                                                    ${not empty profileUser.name ? profileUser.name.substring(0,1).toUpperCase() : 'U'}
+                                                    ${fn:escapeXml(not empty profileUser.name ? profileUser.name.substring(0,1).toUpperCase() : 'U')}
                                                 </span>
                                             </div>
                                         </c:otherwise>
@@ -124,20 +125,20 @@
                                 </div>
                             </c:if>
 
-                            <h5 class="fw-bold mb-1" style="color: var(--cb-dark);">${profileUser.name}</h5>
-                            <p class="text-muted small mb-3">${profileUser.email}</p>
+                            <h5 class="fw-bold mb-1" style="color: var(--cb-dark);">${fn:escapeXml(profileUser.name)}</h5>
+                            <p class="text-muted small mb-3">${fn:escapeXml(profileUser.email)}</p>
 
                             <c:if test="${profileUser.role != 'super_admin'}">
                                 <c:if test="${not empty profileUser.institution}">
                                     <div class="d-flex align-items-center justify-content-center gap-2 mb-1">
                                         <i class="bi bi-building text-muted small"></i>
-                                        <span class="small text-muted">${profileUser.institution}</span>
+                                        <span class="small text-muted">${fn:escapeXml(profileUser.institution)}</span>
                                     </div>
                                 </c:if>
                                 <c:if test="${not empty profileUser.department}">
                                     <div class="d-flex align-items-center justify-content-center gap-2 mb-3">
                                         <i class="bi bi-mortarboard text-muted small"></i>
-                                        <span class="small text-muted">${not empty profileUser.departmentName ? profileUser.departmentName : profileUser.department}</span>
+                                        <span class="small text-muted">${fn:escapeXml(not empty profileUser.departmentName ? profileUser.departmentName : profileUser.department)}</span>
                                     </div>
                                 </c:if>
                             </c:if>
@@ -163,7 +164,7 @@
                                     <div class="input-group">
                                         <span class="input-group-text bg-white"><i class="bi bi-person text-muted"></i></span>
                                         <input type="text" class="form-control ${profileUser.role != 'super_admin' ? 'bg-light' : ''}" id="name" name="name"
-                                               value="${profileUser.name}" ${profileUser.role != 'super_admin' ? 'disabled' : 'required'}>
+                                               value="${fn:escapeXml(profileUser.name)}" ${profileUser.role != 'super_admin' ? 'disabled' : 'required'}>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
@@ -171,7 +172,7 @@
                                     <div class="input-group">
                                         <span class="input-group-text bg-white"><i class="bi bi-envelope text-muted"></i></span>
                                         <input type="email" class="form-control ${profileUser.role != 'super_admin' ? 'bg-light' : ''}" id="email" name="email"
-                                               value="${profileUser.email}" ${profileUser.role != 'super_admin' ? 'disabled' : 'required'}>
+                                               value="${fn:escapeXml(profileUser.email)}" ${profileUser.role != 'super_admin' ? 'disabled' : 'required'}>
                                     </div>
                                 </div>
                             </div>
@@ -192,12 +193,12 @@
                                         <c:choose>
                                             <c:when test="${profileUser.role == 'teacher' || profileUser.role == 'academic_admin'}">
                                                 <input type="text" class="form-control bg-light" id="institution"
-                                                       value="${profileUser.institution}" disabled
+                                                       value="${fn:escapeXml(profileUser.institution)}" disabled
                                                        title="Institution is assigned by the Super Admin">
                                             </c:when>
                                             <c:otherwise>
                                                 <input type="text" class="form-control bg-light" id="institution"
-                                                       value="${profileUser.institution}" disabled>
+                                                       value="${fn:escapeXml(profileUser.institution)}" disabled>
                                             </c:otherwise>
                                         </c:choose>
                                     </div>
@@ -213,12 +214,12 @@
                                         <c:choose>
                                             <c:when test="${profileUser.role == 'teacher'}">
                                                 <input type="text" class="form-control bg-light" id="department"
-                                                       value="${not empty profileUser.departmentName ? profileUser.departmentName : profileUser.department}" disabled
+                                                       value="${fn:escapeXml(not empty profileUser.departmentName ? profileUser.departmentName : profileUser.department)}" disabled
                                                        title="Department is assigned by the Super Admin">
                                             </c:when>
                                             <c:otherwise>
                                                 <input type="text" class="form-control bg-light" id="department"
-                                                       value="${not empty profileUser.departmentName ? profileUser.departmentName : profileUser.department}" disabled>
+                                                       value="${fn:escapeXml(not empty profileUser.departmentName ? profileUser.departmentName : profileUser.department)}" disabled>
                                             </c:otherwise>
                                         </c:choose>
                                     </div>
@@ -236,7 +237,7 @@
                                     <div class="input-group">
                                         <span class="input-group-text bg-white"><i class="bi bi-hash text-muted"></i></span>
                                         <input type="text" class="form-control bg-light" id="admission_number"
-                                               value="${profileUser.admissionNumber}" disabled>
+                                               value="${fn:escapeXml(profileUser.admissionNumber)}" disabled>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
@@ -244,7 +245,7 @@
                                     <div class="input-group">
                                         <span class="input-group-text bg-white"><i class="bi bi-card-text text-muted"></i></span>
                                         <input type="text" class="form-control bg-light" id="register_number"
-                                               value="${profileUser.registerNumber}" disabled>
+                                               value="${fn:escapeXml(profileUser.registerNumber)}" disabled>
                                     </div>
                                 </div>
                             </div>

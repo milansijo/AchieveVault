@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
     <%@ taglib uri="jakarta.tags.core" prefix="c" %>
+<%@ taglib uri="jakarta.tags.functions" prefix="fn" %>
         <jsp:include page="includes/header.jsp" />
         <jsp:include page="includes/sidebar.jsp" />
 
@@ -53,17 +54,17 @@
                                         <div class="d-flex align-items-center mb-3">
                                             <div class="bg-primary bg-opacity-10 text-primary rounded d-flex align-items-center justify-content-center me-3"
                                                  style="width: 48px; height: 48px;">
-                                                <i class="bi ${c.icon} fs-4"></i>
+                                                <i class="bi ${fn:escapeXml(c.icon)} fs-4"></i>
                                             </div>
                                             <div>
-                                                <h6 class="mb-0 fw-bold text-dark">${c.name}</h6>
+                                                <h6 class="mb-0 fw-bold text-dark">${fn:escapeXml(c.name)}</h6>
                                                 <span class="badge bg-light text-dark border text-capitalize mt-1">${c.type}</span>
                                             </div>
                                         </div>
                                         <div class="d-flex justify-content-between align-items-center mt-auto pt-3 border-top">
                                             <div>
                                                 <span class="fs-4 fw-bold" style="color: var(--jm-dark-blue);">
-                                                    ${categoryCounts[c.name] != null ? categoryCounts[c.name] : 0}
+                                                    ${fn:escapeXml(categoryCounts[c.name] != null ? categoryCounts[c.name] : 0)}
                                                 </span>
                                                 <span class="text-muted small ms-1">certificates</span>
                                             </div>

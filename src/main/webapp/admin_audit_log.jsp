@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib uri="jakarta.tags.core" prefix="c" %>
+<%@ taglib uri="jakarta.tags.functions" prefix="fn" %>
 <jsp:include page="includes/header.jsp" />
 <jsp:include page="includes/sidebar.jsp" />
 
@@ -28,7 +29,8 @@
               <select class="form-select form-select-sm" name="department">
                   <option value="">All Departments</option>
                   <c:forEach var="dept" items="${departments}">
-                      <option value="${dept.id}" ${filterDepartment == dept.id ? 'selected' : ''}>${dept.name}</option>
+                      <c:set var="deptIdStr">${dept.id}</c:set>
+                      <option value="${dept.id}" ${fn:escapeXml(filterDepartment == deptIdStr || filterDepartment == dept.name ? 'selected' : '')}>${fn:escapeXml(dept.name)}</option>
                   </c:forEach>
               </select>
           </div>
@@ -37,7 +39,7 @@
               <select class="form-select form-select-sm" name="groupId">
                   <option value="">All Groups</option>
                   <c:forEach var="grp" items="${groups}">
-                      <option value="${grp.id}" ${filterGroupId == grp.id ? 'selected' : ''}>${grp.groupName}</option>
+                      <option value="${grp.id}" ${filterGroupId == grp.id ? 'selected' : ''}>${fn:escapeXml(grp.groupName)}</option>
                   </c:forEach>
               </select>
           </div>
@@ -46,7 +48,7 @@
               <select class="form-select form-select-sm" name="adminId">
                   <option value="">All Admins</option>
                   <c:forEach var="admin" items="${admins}">
-                      <option value="${admin.id}" ${filterAdminId == admin.id ? 'selected' : ''}>${admin.name}</option>
+                      <option value="${admin.id}" ${filterAdminId == admin.id ? 'selected' : ''}>${fn:escapeXml(admin.name)}</option>
                   </c:forEach>
               </select>
           </div>
@@ -76,19 +78,19 @@
   <div class="card border-0 shadow-sm" style="border-radius: var(--cb-radius);">
     <div class="card-body p-0">
       <div class="table-responsive">
-        <table class="table table-hover align-middle mb-0" style="font-size: 0.93rem;">
+        <table class="table table-hover align-middle mb-0" style="font-size: 0.85rem;">
           <thead class="table-light">
             <tr>
-              <th class="py-3 px-4 fw-semibold text-muted">Achievement</th>
-              <th class="py-3 px-4 fw-semibold text-muted">Student</th>
-              <th class="py-3 px-4 fw-semibold text-muted">Department</th>
-              <th class="py-3 px-4 fw-semibold text-muted">Group</th>
-              <th class="py-3 px-4 fw-semibold text-muted">Category</th>
-              <th class="py-3 px-4 fw-semibold text-muted text-center">Suggested</th>
-              <th class="py-3 px-4 fw-semibold text-muted text-center">Assigned</th>
-              <th class="py-3 px-4 fw-semibold text-muted text-center">Override?</th>
-              <th class="py-3 px-4 fw-semibold text-muted">Approved By</th>
-              <th class="py-3 px-4 fw-semibold text-muted">Date</th>
+              <th class="py-3 px-3 fw-semibold text-muted">Achievement</th>
+              <th class="py-3 px-3 fw-semibold text-muted">Student</th>
+              <th class="py-3 px-3 fw-semibold text-muted">Department</th>
+              <th class="py-3 px-3 fw-semibold text-muted">Group</th>
+              <th class="py-3 px-3 fw-semibold text-muted">Category</th>
+              <th class="py-3 px-2 fw-semibold text-muted text-center">Suggested</th>
+              <th class="py-3 px-2 fw-semibold text-muted text-center">Assigned</th>
+              <th class="py-3 px-2 fw-semibold text-muted text-center">Override?</th>
+              <th class="py-3 px-3 fw-semibold text-muted">Approved By</th>
+              <th class="py-3 px-3 fw-semibold text-muted">Date</th>
             </tr>
           </thead>
           <tbody>
@@ -107,18 +109,18 @@
               <c:otherwise>
                 <c:forEach var="log" items="${logs}">
                   <tr>
-                    <td class="px-4 py-3 fw-semibold text-dark">${log.achievementTitle}</td>
-                    <td class="px-4 py-3 text-muted">${log.studentName}</td>
-                    <td class="px-4 py-3 text-muted">${not empty log.departmentName ? log.departmentName : '-'}</td>
-                    <td class="px-4 py-3 text-muted">${not empty log.groupName ? log.groupName : '-'}</td>
-                    <td class="px-4 py-3 text-muted">${not empty log.categoryName ? log.categoryName : '-'}</td>
-                    <td class="px-4 py-3 text-center">
+                    <td class="px-3 py-3 fw-semibold text-dark">${fn:escapeXml(log.achievementTitle)}</td>
+                    <td class="px-3 py-3 text-muted">${fn:escapeXml(log.studentName)}</td>
+                    <td class="px-3 py-3 text-muted">${fn:escapeXml(not empty log.departmentName ? log.departmentName : '-')}</td>
+                    <td class="px-3 py-3 text-muted">${fn:escapeXml(not empty log.groupName ? log.groupName : '-')}</td>
+                    <td class="px-3 py-3 text-muted">${fn:escapeXml(not empty log.categoryName ? log.categoryName : '-')}</td>
+                    <td class="px-2 py-3 text-center">
                       <span class="badge bg-info bg-opacity-10 text-info fw-semibold">${log.suggestedPoints}</span>
                     </td>
-                    <td class="px-4 py-3 text-center">
+                    <td class="px-2 py-3 text-center">
                       <span class="badge bg-primary bg-opacity-10 text-primary fw-bold">${log.assignedPoints}</span>
                     </td>
-                    <td class="px-4 py-3 text-center">
+                    <td class="px-2 py-3 text-center">
                       <c:choose>
                         <c:when test="${log.overridden}">
                           <span class="badge bg-warning bg-opacity-10 text-warning"><i class="bi bi-pencil-fill me-1"></i>Yes</span>
@@ -128,8 +130,8 @@
                         </c:otherwise>
                       </c:choose>
                     </td>
-                    <td class="px-4 py-3 text-muted">${log.adminName}</td>
-                    <td class="px-4 py-3 text-muted small">${log.loggedAt}</td>
+                    <td class="px-3 py-3 text-muted">${fn:escapeXml(log.adminName)}</td>
+                    <td class="px-3 py-3 text-muted small">${log.loggedAt}</td>
                   </tr>
                 </c:forEach>
               </c:otherwise>

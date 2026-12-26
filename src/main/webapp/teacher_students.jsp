@@ -100,28 +100,28 @@
                                         <div class="d-flex align-items-center py-2">
                                             <c:choose>
                                                 <c:when test="${not empty s.avatar}">
-                                                    <img src="${pageContext.request.contextPath}/avatar/${s.avatar}" alt="${s.name}"
+                                                    <img src="${pageContext.request.contextPath}/avatar/${s.avatar}" alt="${fn:escapeXml(s.name)}"
                                                          class="rounded-circle me-3" style="width: 40px; height: 40px; object-fit: cover;">
                                                 </c:when>
                                                 <c:otherwise>
                                                     <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center me-3"
                                                          style="width: 40px; height: 40px; font-weight: 600;">
-                                                        ${not empty s.name ? s.name.substring(0,1).toUpperCase() : '?'}
+                                                        ${fn:escapeXml(not empty s.name ? s.name.substring(0,1).toUpperCase() : '?')}
                                                     </div>
                                                 </c:otherwise>
                                             </c:choose>
                                             <div>
-                                                <h6 class="mb-0 fw-bold">${s.name}</h6>
+                                                <h6 class="mb-0 fw-bold">${fn:escapeXml(s.name)}</h6>
                                                 <c:if test="${not empty s.admissionNumber}">
-                                                    <div class="small text-muted mt-1" style="font-size: 0.8em;"><i class="bi bi-person-badge me-1"></i>${s.admissionNumber}</div>
+                                                    <div class="small text-muted mt-1" style="font-size: 0.8em;"><i class="bi bi-person-badge me-1"></i>${fn:escapeXml(s.admissionNumber)}</div>
                                                 </c:if>
                                             </div>
                                         </div>
                                     </td>
-                                    <td class="text-muted small">${s.email}</td>
+                                    <td class="text-muted small">${fn:escapeXml(s.email)}</td>
                                     <td>
                                         <c:if test="${not empty s.departmentName}">
-                                            <span class="badge bg-light text-dark border">${s.departmentName}</span>
+                                            <span class="badge bg-light text-dark border">${fn:escapeXml(s.departmentName)}</span>
                                         </c:if>
                                     </td>
                                     <td>

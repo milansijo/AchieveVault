@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib uri="jakarta.tags.core" prefix="c" %>
+<%@ taglib uri="jakarta.tags.functions" prefix="fn" %>
 <jsp:include page="includes/header.jsp" />
 <jsp:include page="includes/sidebar.jsp" />
 
@@ -26,7 +27,7 @@
   <!-- Error Messages -->
   <c:if test="${not empty error}">
     <div class="alert alert-danger alert-dismissible fade show border-0 shadow-sm" role="alert" style="border-radius: var(--cb-radius);">
-      <i class="bi bi-exclamation-triangle-fill me-2"></i>${error}
+      <i class="bi bi-exclamation-triangle-fill me-2"></i>${fn:escapeXml(error)}
       <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
     </div>
   </c:if>
@@ -103,11 +104,11 @@
                 <c:otherwise>
                   <c:forEach var="g" items="${groups}">
                     <tr>
-                      <td class="px-4 py-3 fw-semibold text-dark">${g.groupName}</td>
+                      <td class="px-4 py-3 fw-semibold text-dark">${fn:escapeXml(g.groupName)}</td>
                       <td class="px-4 py-3">
-                        <c:if test="${not empty g.departmentName}"><span class="badge bg-info bg-opacity-10 text-info fw-semibold">${g.departmentName}</span></c:if>
+                        <c:if test="${not empty g.departmentName}"><span class="badge bg-info bg-opacity-10 text-info fw-semibold">${fn:escapeXml(g.departmentName)}</span></c:if>
                       </td>
-                      <td class="px-4 py-3 text-muted">${g.course}</td>
+                      <td class="px-4 py-3 text-muted">${fn:escapeXml(g.course)}</td>
                       <td class="px-4 py-3 text-muted">${g.academicYear}</td>
                       <td class="px-4 py-3 text-center">
                         <span class="badge bg-primary bg-opacity-10 text-primary fw-semibold">${g.studentCount}</span>
@@ -145,12 +146,12 @@
                                   <div class="modal-body">
                                     <div class="mb-3">
                                       <label class="form-label fw-semibold">Group Name <span class="text-danger">*</span></label>
-                                      <input type="text" class="form-control" name="groupName" value="${g.groupName}" required>
+                                      <input type="text" class="form-control" name="groupName" value="${fn:escapeXml(g.groupName)}" required>
                                     </div>
                                     <div class="mb-3 row">
                                       <div class="col-md-6">
                                         <label class="form-label fw-semibold">Course / Program</label>
-                                        <input type="text" class="form-control bg-light" value="${g.course}" disabled>
+                                        <input type="text" class="form-control bg-light" value="${fn:escapeXml(g.course)}" disabled>
                                       </div>
                                       <div class="col-md-6">
                                         <label class="form-label fw-semibold">Academic Year</label>
@@ -159,7 +160,7 @@
                                     </div>
                                     <div class="mb-3">
                                       <label class="form-label fw-semibold">Description</label>
-                                      <textarea class="form-control" name="description" rows="2">${g.description}</textarea>
+                                      <textarea class="form-control" name="description" rows="2">${fn:escapeXml(g.description)}</textarea>
                                     </div>
                                   </div>
                                   <div class="modal-footer border-0">
@@ -209,7 +210,7 @@
                   <select class="form-select" id="course" name="course" required>
                     <option value="">Select Course...</option>
                     <c:forEach var="c" items="${courses}">
-                      <option value="${c.name}">${c.name}</option>
+                      <option value="${fn:escapeXml(c.name)}">${fn:escapeXml(c.name)}</option>
                     </c:forEach>
                   </select>
                 </c:when>

@@ -49,10 +49,10 @@ public class SuperAdminServlet extends HttpServlet {
         List<InstitutionMetrics> metricsList = userDAO.getInstitutionUserMetrics();
 
         // 2. Group counts per institution
-        Map<String, Integer> groupCounts = ((GroupDAO) groupDAO).getGroupCountsByInstitution();
+        Map<String, Integer> groupCounts = groupDAO.getGroupCountsByInstitution();
 
         // 3. Achievement counts per institution (pending, forwarded, approved)
-        Map<String, int[]> achievementCounts = ((AchievementDAO) achievementDAO).getAchievementCountsByInstitution();
+        Map<String, int[]> achievementCounts = achievementDAO.getAchievementCountsByInstitution();
 
         // Merge group and achievement data into the metrics list
         // Fetch all institutions from the institutions table to ensure empty ones are shown

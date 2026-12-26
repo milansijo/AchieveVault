@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib uri="jakarta.tags.core" prefix="c" %>
+<%@ taglib uri="jakarta.tags.functions" prefix="fn" %>
 <jsp:include page="includes/header.jsp" />
 <jsp:include page="includes/sidebar.jsp" />
 
@@ -56,6 +57,18 @@
       <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
   </c:if>
+  <c:if test="${param.success == 'deleted'}">
+    <div class="alert alert-success alert-dismissible fade show border-0 shadow-sm" role="alert" style="border-radius: var(--cb-radius);">
+      <i class="bi bi-check-circle-fill me-2"></i>User account has been <strong>permanently deleted</strong>.
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  </c:if>
+  <c:if test="${param.error == 'deleteFailed'}">
+    <div class="alert alert-danger alert-dismissible fade show border-0 shadow-sm" role="alert" style="border-radius: var(--cb-radius);">
+      <i class="bi bi-exclamation-triangle-fill me-2"></i>Could not delete user account.
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  </c:if>
 
   <!-- Institution Filter -->
   <div class="card border-0 shadow-sm mb-3 p-3" style="border-radius: var(--cb-radius);">
@@ -69,7 +82,7 @@
         <select id="institutionFilter" class="form-select form-select-sm">
           <option value="">All Institutions</option>
           <c:forEach var="inst" items="${institutionList}">
-            <option value="${inst.name}">${inst.name}</option>
+            <option value="${fn:escapeXml(inst.name)}">${fn:escapeXml(inst.name)}</option>
           </c:forEach>
         </select>
       </div>
@@ -117,18 +130,18 @@
               </thead>
               <tbody>
                 <c:forEach var="t" items="${teachers}">
-                  <tr data-institution="${t.institution}">
-                    <td class="px-4 py-3 fw-semibold text-dark">${t.name}</td>
-                    <td class="px-4 py-3 text-muted">${t.email}</td>
-                    <td class="px-4 py-3 text-muted">${not empty t.departmentName ? t.departmentName : ''}</td>
+                  <tr data-institution="${fn:escapeXml(t.institution)}">
+                    <td class="px-4 py-3 fw-semibold text-dark">${fn:escapeXml(t.name)}</td>
+                    <td class="px-4 py-3 text-muted">${fn:escapeXml(t.email)}</td>
+                    <td class="px-4 py-3 text-muted">${fn:escapeXml(not empty t.departmentName ? t.departmentName : '')}</td>
                     <td class="px-4 py-3">
                       <span class="d-flex align-items-center gap-1">
                         <i class="bi bi-building text-muted small"></i>
-                        ${not empty t.institution ? t.institution : '—'}
+                        ${fn:escapeXml(not empty t.institution ? t.institution : '—')}
                       </span>
                     </td>
-                    <td class="px-4 py-3 text-end">
-                      <button type="button" class="btn btn-sm btn-outline-primary me-1" data-bs-toggle="modal" data-bs-target="#resetPasswordModal" onclick="prepareResetPassword('${t.id}', '${t.name.replace('\'', '\\\'')}')">
+                    <td class="px-4 py-3 text-end text-nowrap">
+                      <button type="button" class="btn btn-sm btn-outline-primary me-1" data-bs-toggle="modal" data-bs-target="#resetPasswordModal" data-arg0="${fn:escapeXml(t.name)}" onclick="prepareResetPassword('${t.id}', this.dataset.arg0)">
                           <i class="bi bi-key me-1"></i>Reset Password
                       </button>
                       <c:choose>
@@ -170,6 +183,29 @@
                           </form>
                         </c:otherwise>
                       </c:choose>
+                      <form action="${pageContext.request.contextPath}/superadmin/users" method="POST" class="d-inline ms-1">
+                        <input type="hidden" name="csrf_token" value="${sessionScope.csrfToken}">
+                        <input type="hidden" name="action" value="delete">
+                        <input type="hidden" name="userId" value="${t.id}">
+                        <button type="button" class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#deleteTeacherModal${t.id}" title="Delete Teacher"><i class="bi bi-trash"></i></button>
+                        <div class="modal fade text-start" id="deleteTeacherModal${t.id}" tabindex="-1" aria-hidden="true">
+                          <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content border-0 shadow">
+                              <div class="modal-header border-bottom-0 pb-0">
+                                <h5 class="modal-title fw-bold text-danger"><i class="bi bi-exclamation-triangle-fill me-2"></i> Delete Teacher</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                              </div>
+                              <div class="modal-body text-wrap text-start text-dark" style="white-space: normal;">
+                                <p>Permanently delete teacher <strong>"<c:out value="${t.name}" />"</strong>? This cannot be undone.</p>
+                              </div>
+                              <div class="modal-footer border-top-0 pt-0">
+                                <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Cancel</button>
+                                <button type="submit" class="btn btn-danger">Yes, Delete</button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </form>
                     </td>
                   </tr>
                 </c:forEach>
@@ -199,20 +235,20 @@
               </thead>
               <tbody>
                 <c:forEach var="a" items="${admins}">
-                  <tr data-institution="${a.institution}">
-                    <td class="px-4 py-3 fw-semibold text-dark">${a.name}</td>
-                    <td class="px-4 py-3 text-muted">${a.email}</td>
+                  <tr data-institution="${fn:escapeXml(a.institution)}">
+                    <td class="px-4 py-3 fw-semibold text-dark">${fn:escapeXml(a.name)}</td>
+                    <td class="px-4 py-3 text-muted">${fn:escapeXml(a.email)}</td>
                     <td class="px-4 py-3">
                       <span class="d-flex align-items-center gap-1">
                         <i class="bi bi-building text-muted small"></i>
-                        ${not empty a.institution ? a.institution : '—'}
+                        ${fn:escapeXml(not empty a.institution ? a.institution : '—')}
                       </span>
                     </td>
-                    <td class="px-4 py-3 text-end">
-                      <button type="button" class="btn btn-sm btn-outline-primary me-1" data-bs-toggle="modal" data-bs-target="#editAdminModal" onclick="prepareEditAdmin('${a.id}', '${a.name.replace('\'', '\\\'')}', '${a.email.replace('\'', '\\\'')}', '${a.institution.replace('\'', '\\\'')}')">
+                    <td class="px-4 py-3 text-end text-nowrap">
+                      <button type="button" class="btn btn-sm btn-outline-primary me-1" data-bs-toggle="modal" data-bs-target="#editAdminModal" data-arg0="${fn:escapeXml(a.name)}" data-arg1="${fn:escapeXml(a.email)}" data-arg2="${fn:escapeXml(a.institution)}" onclick="prepareEditAdmin('${a.id}', this.dataset.arg0, this.dataset.arg1, this.dataset.arg2)">
                           <i class="bi bi-pencil me-1"></i>Edit
                       </button>
-                      <button type="button" class="btn btn-sm btn-outline-secondary me-1" data-bs-toggle="modal" data-bs-target="#resetPasswordModal" onclick="prepareResetPassword('${a.id}', '${a.name.replace('\'', '\\\'')}')">
+                      <button type="button" class="btn btn-sm btn-outline-secondary me-1" data-bs-toggle="modal" data-bs-target="#resetPasswordModal" data-arg0="${fn:escapeXml(a.name)}" onclick="prepareResetPassword('${a.id}', this.dataset.arg0)">
                           <i class="bi bi-key me-1"></i>Reset Password
                       </button>
                       <c:choose>
@@ -254,6 +290,29 @@
                           </form>
                         </c:otherwise>
                       </c:choose>
+                      <form action="${pageContext.request.contextPath}/superadmin/users" method="POST" class="d-inline ms-1">
+                        <input type="hidden" name="csrf_token" value="${sessionScope.csrfToken}">
+                        <input type="hidden" name="action" value="delete">
+                        <input type="hidden" name="userId" value="${a.id}">
+                        <button type="button" class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#deleteAdminModal${a.id}" title="Delete Admin"><i class="bi bi-trash"></i></button>
+                        <div class="modal fade text-start" id="deleteAdminModal${a.id}" tabindex="-1" aria-hidden="true">
+                          <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content border-0 shadow">
+                              <div class="modal-header border-bottom-0 pb-0">
+                                <h5 class="modal-title fw-bold text-danger"><i class="bi bi-exclamation-triangle-fill me-2"></i> Delete Academic Admin</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                              </div>
+                              <div class="modal-body text-wrap text-start text-dark" style="white-space: normal;">
+                                <p>Permanently delete academic admin <strong>"<c:out value="${a.name}" />"</strong>? This cannot be undone.</p>
+                              </div>
+                              <div class="modal-footer border-top-0 pt-0">
+                                <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Cancel</button>
+                                <button type="submit" class="btn btn-danger">Yes, Delete</button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </form>
                     </td>
                   </tr>
                 </c:forEach>
@@ -284,20 +343,43 @@
               </thead>
               <tbody>
                 <c:forEach var="s" items="${students}">
-                  <tr data-institution="${s.institution}">
-                    <td class="px-4 py-3 fw-semibold text-dark">${s.name}</td>
-                    <td class="px-4 py-3 text-muted">${s.email}</td>
-                    <td class="px-4 py-3 text-muted">${not empty s.departmentName ? s.departmentName : ''}</td>
+                  <tr data-institution="${fn:escapeXml(s.institution)}">
+                    <td class="px-4 py-3 fw-semibold text-dark">${fn:escapeXml(s.name)}</td>
+                    <td class="px-4 py-3 text-muted">${fn:escapeXml(s.email)}</td>
+                    <td class="px-4 py-3 text-muted">${fn:escapeXml(not empty s.departmentName ? s.departmentName : '')}</td>
                     <td class="px-4 py-3">
                       <span class="d-flex align-items-center gap-1">
                         <i class="bi bi-building text-muted small"></i>
-                        ${not empty s.institution ? s.institution : '—'}
+                        ${fn:escapeXml(not empty s.institution ? s.institution : '—')}
                       </span>
                     </td>
-                    <td class="px-4 py-3 text-end">
-                      <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#resetPasswordModal" onclick="prepareResetPassword('${s.id}', '${s.name.replace('\'', '\\\'')}')">
+                    <td class="px-4 py-3 text-end text-nowrap">
+                      <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#resetPasswordModal" data-arg0="${fn:escapeXml(s.name)}" onclick="prepareResetPassword('${s.id}', this.dataset.arg0)">
                           <i class="bi bi-key me-1"></i>Reset Password
                       </button>
+                      <form action="${pageContext.request.contextPath}/superadmin/users" method="POST" class="d-inline ms-1">
+                        <input type="hidden" name="csrf_token" value="${sessionScope.csrfToken}">
+                        <input type="hidden" name="action" value="delete">
+                        <input type="hidden" name="userId" value="${s.id}">
+                        <button type="button" class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#deleteStudentModal${s.id}" title="Delete Student"><i class="bi bi-trash"></i></button>
+                        <div class="modal fade text-start" id="deleteStudentModal${s.id}" tabindex="-1" aria-hidden="true">
+                          <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content border-0 shadow">
+                              <div class="modal-header border-bottom-0 pb-0">
+                                <h5 class="modal-title fw-bold text-danger"><i class="bi bi-exclamation-triangle-fill me-2"></i> Delete Student</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                              </div>
+                              <div class="modal-body text-wrap text-start text-dark" style="white-space: normal;">
+                                <p>Permanently delete student <strong>"<c:out value="${s.name}" />"</strong>? This cannot be undone.</p>
+                              </div>
+                              <div class="modal-footer border-top-0 pt-0">
+                                <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Cancel</button>
+                                <button type="submit" class="btn btn-danger">Yes, Delete</button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </form>
                     </td>
                   </tr>
                 </c:forEach>
@@ -543,7 +625,7 @@ function prepareEditAdmin(id, name, email, institution) {
             <label for="editAdminInstitution" class="form-label fw-medium">Institution</label>
             <select class="form-select" id="editAdminInstitution" name="institution" required>
               <c:forEach var="inst" items="${institutionList}">
-                <option value="${inst.name}">${inst.name}</option>
+                <option value="${fn:escapeXml(inst.name)}">${fn:escapeXml(inst.name)}</option>
               </c:forEach>
             </select>
           </div>

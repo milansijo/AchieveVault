@@ -40,7 +40,7 @@ class TestAddAchievementForm:
         wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, "form")))
 
         # Should have the 'Record Achievement' heading
-        heading = student_session.find_element(By.CSS_SELECTOR, "main h1")
+        heading = wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "main h1")))
         assert "Achievement" in heading.text
 
     def test_add_form_has_required_fields(self, student_session, wait):

@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib uri="jakarta.tags.core" prefix="c" %>
+<%@ taglib uri="jakarta.tags.functions" prefix="fn" %>
 <jsp:include page="includes/header.jsp" />
 <jsp:include page="includes/sidebar.jsp" />
 
@@ -22,7 +23,7 @@
 
   <c:if test="${not empty error}">
     <div class="alert alert-danger alert-dismissible fade show border-0 shadow-sm" role="alert" style="border-radius: var(--cb-radius);">
-      <i class="bi bi-exclamation-triangle-fill me-2"></i>${error}
+      <i class="bi bi-exclamation-triangle-fill me-2"></i>${fn:escapeXml(error)}
       <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
     </div>
   </c:if>
@@ -63,7 +64,7 @@
                       onchange="window.location.href='${pageContext.request.contextPath}/admin/point-rules?groupId=' + this.value;">
                 <c:forEach var="g" items="${groups}">
                   <option value="${g.id}" ${g.id == selectedGroupId ? 'selected' : ''}>
-                    ${g.groupName}
+                    ${fn:escapeXml(g.groupName)}
                   </option>
                 </c:forEach>
               </select>
@@ -75,7 +76,7 @@
                 </span>
                 <c:if test="${not empty selectedGroup.department}">
                   <span class="badge bg-info bg-opacity-10 text-info fw-semibold px-3 py-2 ms-1">
-                    <i class="bi bi-diagram-3 me-1"></i>${selectedGroup.departmentName}
+                    <i class="bi bi-diagram-3 me-1"></i>${fn:escapeXml(selectedGroup.departmentName)}
                   </span>
                 </c:if>
               </div>
@@ -108,8 +109,8 @@
                       <tr>
                         <td class="px-4 py-3">
                           <div class="d-flex align-items-center gap-2">
-                            <i class="bi ${cat.icon} text-warning" style="font-size: 1.1rem;"></i>
-                            <span class="fw-semibold text-dark">${cat.name}</span>
+                            <i class="bi ${fn:escapeXml(cat.icon)} text-warning" style="font-size: 1.1rem;"></i>
+                            <span class="fw-semibold text-dark">${fn:escapeXml(cat.name)}</span>
                           </div>
                         </td>
                         <td class="px-4 py-3">

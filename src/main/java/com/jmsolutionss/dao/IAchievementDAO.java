@@ -39,4 +39,7 @@ public interface IAchievementDAO {
 
     /** Returns achievements for a specific user under a specific category */
     List<Achievement> getAchievementsByUserIdAndCategory(String userId, String categoryId);
+
+    /** Returns per-institution achievement status counts: institution -> [pending, forwarded, approved] */
+    java.util.Map<String, int[]> getAchievementCountsByInstitution();
 }

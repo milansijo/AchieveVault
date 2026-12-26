@@ -24,7 +24,6 @@ public class CsrfFilter implements Filter {
         HttpServletResponse res = (HttpServletResponse) response;
         HttpSession session = req.getSession(false);
 
-        // Don't enforce CSRF on purely public endpoints if needed, but safe to generate token always.
         // Generate CSRF token if it doesn't exist
         if (session != null && session.getAttribute("csrfToken") == null) {
             byte[] token = new byte[32];
@@ -35,20 +34,34 @@ public class CsrfFilter implements Filter {
         // Check token on state-changing requests
         if ("POST".equalsIgnoreCase(req.getMethod()) || "PUT".equalsIgnoreCase(req.getMethod()) || "DELETE".equalsIgnoreCase(req.getMethod())) {
             
-            // Bypass CSRF for public login/registration
-            if (req.getRequestURI().endsWith("/GoogleLoginServlet") || 
-                req.getRequestURI().endsWith("/LoginServlet") || 
-                req.getRequestURI().endsWith("/RegisterServlet") ||
-                req.getRequestURI().endsWith("/forgot-password") ||
-                req.getRequestURI().endsWith("/reset-password")) {
+            String uri = req.getRequestURI();
+
+            // Bypass CSRF for public login/registration endpoints
+            if (uri.endsWith("/GoogleLoginServlet") || 
+                uri.endsWith("/LoginServlet") || 
+                uri.endsWith("/RegisterServlet") ||
+                uri.endsWith("/forgot-password") ||
+                uri.endsWith("/reset-password")) {
                 chain.doFilter(request, response);
                 return;
             }
 
+            // multipart/form-data requests are validated too. For servlets annotated with
+            // @MultipartConfig, Tomcat parses the parts on getParameter(), so the hidden
+            // csrf_token field is readable here. A multipart POST to any other servlet has
+            // no readable body token and is rejected, which blocks forged requests that
+            // claim to be multipart and carry their parameters in the query string.
+            // Clients that cannot send a form field may send the X-CSRF-Token header.
             String sessionToken = session != null ? (String) session.getAttribute("csrfToken") : null;
-            String requestToken = req.getParameter("csrf_token");
+            String requestToken = req.getHeader("X-CSRF-Token");
+            if (requestToken == null) {
+                requestToken = req.getParameter("csrf_token");
+            }
 
-            if (sessionToken == null || !sessionToken.equals(requestToken)) {
+            if (sessionToken == null || requestToken == null
+                    || !java.security.MessageDigest.isEqual(
+                        sessionToken.getBytes(java.nio.charset.StandardCharsets.UTF_8),
+                        requestToken.getBytes(java.nio.charset.StandardCharsets.UTF_8))) {
                 res.sendError(HttpServletResponse.SC_FORBIDDEN, "Invalid or missing CSRF token");
                 return;
             }

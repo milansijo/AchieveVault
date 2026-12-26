@@ -72,7 +72,7 @@ public class AnalyticsServlet extends HttpServlet {
         StringJoiner catLabels = new StringJoiner(",", "[", "]");
         StringJoiner catData = new StringJoiner(",", "[", "]");
         for (Map.Entry<String, Long> entry : categoryCounts.entrySet()) {
-            catLabels.add("'" + entry.getKey().replace("'", "\\'") + "'");
+            catLabels.add(com.jmsolutionss.utils.ServletUtils.jsString(entry.getKey()));
             catData.add(String.valueOf(entry.getValue()));
         }
 

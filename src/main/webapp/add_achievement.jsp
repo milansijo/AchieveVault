@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
     <%@ taglib uri="jakarta.tags.core" prefix="c" %>
+<%@ taglib uri="jakarta.tags.functions" prefix="fn" %>
         <jsp:include page="includes/header.jsp" />
         <jsp:include page="includes/sidebar.jsp" />
 
@@ -48,7 +49,7 @@
                             <select class="form-select" id="categoryId" name="categoryId" required onchange="var t = this.options[this.selectedIndex].dataset.type || ''; document.getElementById('type_display').value = t; document.getElementById('type_hidden').value = t;">
                                 <option value="" disabled selected>Select category</option>
                                 <c:forEach var="c" items="${categories}">
-                                    <option value="${c.id}" data-type="${c.type}">${c.name}</option>
+                                    <option value="${c.id}" data-type="${c.type}">${fn:escapeXml(c.name)}</option>
                                 </c:forEach>
                             </select>
                         </div>

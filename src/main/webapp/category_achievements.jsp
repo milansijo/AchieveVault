@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
     <%@ taglib uri="jakarta.tags.core" prefix="c" %>
+<%@ taglib uri="jakarta.tags.functions" prefix="fn" %>
         <jsp:include page="includes/header.jsp" />
         <jsp:include page="includes/sidebar.jsp" />
 
@@ -10,16 +11,16 @@
                 <nav aria-label="breadcrumb" class="mb-2">
                     <ol class="breadcrumb small mb-0">
                         <li class="breadcrumb-item"><a href="${pageContext.request.contextPath}/categories" class="text-decoration-none">Categories</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">${category.name}</li>
+                        <li class="breadcrumb-item active" aria-current="page">${fn:escapeXml(category.name)}</li>
                     </ol>
                 </nav>
                 <div class="d-flex align-items-center gap-3">
                     <div class="bg-primary bg-opacity-10 text-primary rounded d-flex align-items-center justify-content-center"
                          style="width: 48px; height: 48px;">
-                        <i class="bi ${category.icon} fs-4"></i>
+                        <i class="bi ${fn:escapeXml(category.icon)} fs-4"></i>
                     </div>
                     <div>
-                        <h1 class="h2 fw-bold mb-0" style="color: var(--jm-dark-blue);">${category.name}</h1>
+                        <h1 class="h2 fw-bold mb-0" style="color: var(--jm-dark-blue);">${fn:escapeXml(category.name)}</h1>
                         <span class="badge bg-light text-dark border text-capitalize">${category.type}</span>
                         <span class="text-muted small ms-2">${achievements.size()} certificate(s)</span>
                     </div>
@@ -52,15 +53,15 @@
                                                     </div>
                                                     <div>
                                                         <h6 class="mb-0 fw-bold d-flex align-items-center gap-2">
-                                                            ${a.title}
+                                                            ${fn:escapeXml(a.title)}
                                                             <c:if test="${not empty a.prizeRank}">
                                                                 <span class="badge bg-warning text-dark border border-warning" style="font-size: 0.7em;">
-                                                                    <i class="bi bi-award-fill me-1"></i>${a.prizeRank}
+                                                                    <i class="bi bi-award-fill me-1"></i>${fn:escapeXml(a.prizeRank)}
                                                                 </span>
                                                             </c:if>
                                                         </h6>
                                                         <c:if test="${not empty a.description}">
-                                                            <span class="text-muted small text-truncate d-inline-block" style="max-width: 300px;">${a.description}</span>
+                                                            <span class="text-muted small text-truncate d-inline-block" style="max-width: 300px;">${fn:escapeXml(a.description)}</span>
                                                         </c:if>
                                                     </div>
                                                 </div>
@@ -94,9 +95,9 @@
                                                 <c:choose>
                                                     <c:when test="${not empty a.fileName}">
                                                         <a href="${pageContext.request.contextPath}/files/certificate?id=${a.id}"
-                                                           class="btn btn-sm btn-outline-success d-inline-flex align-items-center gap-1" title="Download ${a.fileName}">
+                                                           class="btn btn-sm btn-outline-success d-inline-flex align-items-center gap-1" title="Download ${fn:escapeXml(a.fileName)}">
                                                             <i class="bi bi-download"></i>
-                                                            <span class="d-none d-md-inline">${a.fileName}</span>
+                                                            <span class="d-none d-md-inline">${fn:escapeXml(a.fileName)}</span>
                                                         </a>
                                                     </c:when>
                                                     <c:otherwise>

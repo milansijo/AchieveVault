@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib uri="jakarta.tags.core" prefix="c" %>
+<%@ taglib uri="jakarta.tags.functions" prefix="fn" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -60,6 +61,7 @@
 
       <div class="card border-0 shadow-sm">
         <div class="card-body p-0">
+          <div class="table-responsive">
           <table class="table table-hover align-middle mb-0">
             <thead class="table-light">
               <tr>
@@ -72,7 +74,7 @@
               <c:forEach var="inst" items="${institutions}">
                 <tr>
                   <td class="ps-4 fw-semibold">
-                    <i class="bi bi-building me-2 text-primary"></i>${inst.name}
+                    <i class="bi bi-building me-2 text-primary"></i>${fn:escapeXml(inst.name)}
                   </td>
                   <td class="text-muted">${inst.createdAt}</td>
                   <td class="text-end pe-4">
@@ -124,6 +126,7 @@
               </c:if>
             </tbody>
           </table>
+          </div>
         </div>
       </div>
     </div>

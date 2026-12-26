@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib uri="jakarta.tags.core" prefix="c" %>
+<%@ taglib uri="jakarta.tags.functions" prefix="fn" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -39,14 +40,14 @@
                     <div class="card-header bg-white border-bottom py-3">
                         <h6 class="mb-0 fw-semibold text-secondary d-flex align-items-center gap-2">
                             <i class="bi bi-building"></i> 
-                            Creating under Institution: <span class="text-primary">${sessionScope.user.institution}</span>
+                            Creating under Institution: <span class="text-primary">${fn:escapeXml(sessionScope.user.institution)}</span>
                         </h6>
                     </div>
                     <div class="card-body p-4 p-md-5">
                         
                         <c:if test="${not empty error}">
                             <div class="alert alert-danger alert-dismissible fade show border-0 shadow-sm" role="alert">
-                                <i class="bi bi-exclamation-triangle-fill me-2"></i> ${error}
+                                <i class="bi bi-exclamation-triangle-fill me-2"></i> ${fn:escapeXml(error)}
                                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                             </div>
                         </c:if>
@@ -82,7 +83,7 @@
                                         <select class="form-select" id="department" name="department" required>
                                             <option value="">Select Department...</option>
                                             <c:forEach var="dept" items="${departments}">
-                                                <option value="${dept.name}">${dept.name}</option>
+                                                <option value="${fn:escapeXml(dept.name)}">${fn:escapeXml(dept.name)}</option>
                                             </c:forEach>
                                         </select>
                                         <label for="department">Department</label>
@@ -158,7 +159,8 @@
 
     <jsp:include page="includes/footer.jsp" />
     <script src="${pageContext.request.contextPath}/js/password-utils.js"></script>
-    <script>
+    <span id="institutionNameData" data-value="${fn:escapeXml(sessionScope.user.institution)}" hidden></span>
+<script>
         document.addEventListener('DOMContentLoaded', function() {
             // Setup password toggles
             document.getElementById('togglePassword').addEventListener('click', function() {
@@ -191,7 +193,7 @@
             // Course dynamic loading
             const departmentSelect = document.getElementById('department');
             const courseSelect = document.getElementById('course_id');
-            const institutionName = '${sessionScope.user.institution}';
+            const institutionName = document.getElementById('institutionNameData').dataset.value;
 
             departmentSelect.addEventListener('change', function() {
                 const deptId = this.value;

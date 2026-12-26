@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
     <%@ taglib uri="jakarta.tags.core" prefix="c" %>
+<%@ taglib uri="jakarta.tags.functions" prefix="fn" %>
         <jsp:include page="includes/header.jsp" />
         <jsp:include page="includes/sidebar.jsp" />
         <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -104,10 +105,10 @@
                                                     class="d-flex w-100 justify-content-between align-items-center mb-1">
                                                     <div class="d-flex align-items-center">
                                                         <h6 class="mb-0 fw-bold d-flex align-items-center gap-2">
-                                                            ${a.title}
+                                                            ${fn:escapeXml(a.title)}
                                                             <c:if test="${not empty a.prizeRank}">
                                                                 <span class="badge bg-warning text-dark border border-warning" style="font-size: 0.7em;">
-                                                                    <i class="bi bi-award-fill me-1"></i>${a.prizeRank}
+                                                                    <i class="bi bi-award-fill me-1"></i>${fn:escapeXml(a.prizeRank)}
                                                                 </span>
                                                             </c:if>
                                                         </h6>
@@ -121,10 +122,10 @@
                                                     <small class="text-muted">${a.formattedDate}</small>
                                                 </div>
                                                 <p class="mb-1 small text-muted text-truncate" style="max-width: 90%;">
-                                                    ${a.description}</p>
+                                                    ${fn:escapeXml(a.description)}</p>
                                                 <span class="badge bg-light text-dark border"><i
-                                                        class="bi ${a.category != null ? a.category.icon : 'bi-tag'} me-1"></i>
-                                                    ${a.category != null ? a.category.name : 'Uncategorized'}</span>
+                                                        class="bi ${fn:escapeXml(a.category != null ? a.category.icon : 'bi-tag')} me-1"></i>
+                                                    ${fn:escapeXml(a.category != null ? a.category.name : 'Uncategorized')}</span>
                                             </div>
                                         </c:forEach>
                                     </c:when>

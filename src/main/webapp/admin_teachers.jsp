@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib uri="jakarta.tags.core" prefix="c" %>
+<%@ taglib uri="jakarta.tags.functions" prefix="fn" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -68,7 +69,7 @@
         <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
             <div class="card-header bg-white border-bottom py-3 d-flex align-items-center justify-content-between flex-wrap gap-2">
                 <h6 class="mb-0 fw-semibold text-secondary d-flex align-items-center gap-2">
-                    <i class="bi bi-people"></i> Teachers in ${sessionScope.user.institution}
+                    <i class="bi bi-people"></i> Teachers in ${fn:escapeXml(sessionScope.user.institution)}
                 </h6>
                 <div class="d-flex align-items-center gap-2">
                     <div class="input-group" style="max-width: 280px;">
@@ -94,9 +95,9 @@
                     <tbody class="border-top-0">
                         <c:forEach var="teacher" items="${teachers}">
                             <tr class="teacher-row">
-                                <td class="ps-4 py-3 fw-semibold text-dark">${teacher.name}</td>
-                                <td class="py-3 text-muted">${teacher.email}</td>
-                                <td class="py-3 text-muted">${not empty teacher.departmentName ? teacher.departmentName : '—'}</td>
+                                <td class="ps-4 py-3 fw-semibold text-dark">${fn:escapeXml(teacher.name)}</td>
+                                <td class="py-3 text-muted">${fn:escapeXml(teacher.email)}</td>
+                                <td class="py-3 text-muted">${fn:escapeXml(not empty teacher.departmentName ? teacher.departmentName : '—')}</td>
                                 <td class="py-3 text-center">
                                     <c:choose>
                                         <c:when test="${teacher.active}">
@@ -109,7 +110,7 @@
                                 </td>
                                 <td class="py-3 pe-4 text-end">
                                     <div class="d-flex justify-content-end gap-2">
-                                        <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#editTeacherModal" onclick="prepareEditTeacher('${teacher.id}', '${teacher.name.replace('\'', '\\\'')}', '${teacher.email.replace('\'', '\\\'')}', '${teacher.department.replace('\'', '\\\'')}')">
+                                        <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#editTeacherModal" data-arg0="${fn:escapeXml(teacher.name)}" data-arg1="${fn:escapeXml(teacher.email)}" data-arg2="${fn:escapeXml(teacher.department)}" onclick="prepareEditTeacher('${teacher.id}', this.dataset.arg0, this.dataset.arg1, this.dataset.arg2)">
                                             <i class="bi bi-pencil me-1"></i>Edit
                                         </button>
                                         <form action="${pageContext.request.contextPath}/admin/teachers" method="POST" class="d-inline">
@@ -196,7 +197,7 @@
                             <select class="form-select" id="editTeacherDepartment" name="department" required>
                                 <option value="" disabled>Select Department</option>
                                 <c:forEach var="dept" items="${departments}">
-                                    <option value="${dept.id}">${dept.name}</option>
+                                    <option value="${dept.id}">${fn:escapeXml(dept.name)}</option>
                                 </c:forEach>
                             </select>
                         </div>

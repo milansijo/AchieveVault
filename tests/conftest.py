@@ -3,6 +3,7 @@ AchieveVault — Selenium Test Configuration
 Shared fixtures for browser management, authentication helpers, and test data.
 """
 
+import os
 import pytest
 import time
 from selenium import webdriver
@@ -59,8 +60,16 @@ def chrome_options():
     opts.add_argument("--disable-gpu")
     opts.add_argument("--no-sandbox")
     opts.add_argument("--disable-dev-shm-usage")
-    # Uncomment for headless CI execution:
-    # opts.add_argument("--headless=new")
+    # Keep rendering and CSS animations running when the test window is covered by other
+    # windows. Otherwise Chrome pauses the page's fade-in animation, elements stay at
+    # opacity 0, and Selenium reads empty text (flaky failures while the desktop is in use).
+    opts.add_argument("--disable-backgrounding-occluded-windows")
+    opts.add_argument("--disable-renderer-backgrounding")
+    opts.add_argument("--disable-background-timer-throttling")
+    # Set HEADLESS=1 to run without visible browser windows (CI, or while using the machine)
+    if os.environ.get("HEADLESS") == "1":
+        opts.add_argument("--headless=new")
+        opts.add_argument("--window-size=1920,1080")
     return opts
 
 

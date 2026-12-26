@@ -79,9 +79,6 @@ public class AchievementServlet extends HttpServlet {
                 case "edit":
                     showEditForm(request, response, user);
                     break;
-                case "delete":
-                    deleteAchievement(request, response, user.getId());
-                    break;
                 case "download":
                     downloadFile(request, response, user.getId());
                     break;
@@ -105,9 +102,18 @@ public class AchievementServlet extends HttpServlet {
 
         User user = (User) session.getAttribute("user");
 
-        // Teachers cannot insert or update achievements
-        if ("teacher".equals(user.getRole())) {
-            response.sendRedirect(request.getContextPath() + "/achievements");
+        // Only students can insert, update, or delete their achievements
+        String role = user.getRole();
+        if ("teacher".equals(role) || "academic_admin".equals(role) || "super_admin".equals(role)) {
+            response.sendRedirect(request.getContextPath() + "/dashboard");
+            return;
+        }
+
+        // Defence in depth: CsrfFilter also validates this token for multipart/form-data requests
+        String sessionToken = (String) session.getAttribute("csrfToken");
+        String requestToken = request.getParameter("csrf_token");
+        if (sessionToken == null || !sessionToken.equals(requestToken)) {
+            response.sendError(HttpServletResponse.SC_FORBIDDEN, "Invalid or missing CSRF token");
             return;
         }
 
@@ -117,6 +123,8 @@ public class AchievementServlet extends HttpServlet {
             insertAchievement(request, response, user.getId());
         } else if ("update".equals(action)) {
             updateAchievement(request, response, user.getId());
+        } else if ("delete".equals(action)) {
+            deleteAchievement(request, response, user.getId());
         } else {
             response.sendRedirect("achievements");
         }

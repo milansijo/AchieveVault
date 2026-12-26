@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib uri="jakarta.tags.core" prefix="c" %>
+<%@ taglib uri="jakarta.tags.functions" prefix="fn" %>
 <jsp:include page="includes/header.jsp" />
 <jsp:include page="includes/sidebar.jsp" />
 
@@ -66,7 +67,7 @@
   </c:if>
   <c:if test="${not empty error}">
     <div class="alert alert-warning border-0 shadow-sm" role="alert" style="border-radius: var(--cb-radius);">
-      <i class="bi bi-exclamation-triangle-fill me-2"></i>${error}
+      <i class="bi bi-exclamation-triangle-fill me-2"></i>${fn:escapeXml(error)}
     </div>
   </c:if>
 
@@ -84,14 +85,14 @@
           <div class="row g-3">
             <div class="col-md-4">
               <label for="editName" class="form-label fw-semibold">Course Name</label>
-              <input type="text" class="form-control" id="editName" name="name" value="${editCourse.name}" required>
+              <input type="text" class="form-control" id="editName" name="name" value="${fn:escapeXml(editCourse.name)}" required>
             </div>
             <div class="col-md-3">
               <label for="editDepartment" class="form-label fw-semibold">Department</label>
               <select class="form-select" id="editDepartment" name="department" required>
                 <option value="" disabled>Select Department</option>
                 <c:forEach var="dept" items="${departments}">
-                  <option value="${dept.name}" <c:if test="${dept.name == editCourse.department}">selected</c:if>>${dept.name}</option>
+                  <option value="${fn:escapeXml(dept.name)}" <c:if test="${dept.name == editCourse.department}">selected</c:if>>${fn:escapeXml(dept.name)}</option>
                 </c:forEach>
               </select>
             </div>
@@ -152,10 +153,10 @@
                         <div class="rounded-2 d-flex align-items-center justify-content-center" style="width: 36px; height: 36px; background: rgba(245, 158, 11, 0.1); flex-shrink: 0;">
                           <i class="bi bi-journal-bookmark" style="color: #f59e0b;"></i>
                         </div>
-                        <span class="fw-semibold text-dark">${course.name}</span>
+                        <span class="fw-semibold text-dark">${fn:escapeXml(course.name)}</span>
                       </div>
                     </td>
-                    <td class="px-4 py-3 text-muted">${empty course.department ? '—' : course.department}</td>
+                    <td class="px-4 py-3 text-muted">${fn:escapeXml(empty course.department ? '—' : course.department)}</td>
                     <td class="px-4 py-3 text-muted small">${course.createdAt}</td>
                     <td class="px-4 py-3 text-end">
                       <a href="${pageContext.request.contextPath}/admin/courses?action=edit&courseId=${course.id}"
@@ -233,7 +234,7 @@
             <select class="form-select" id="courseDepartment" name="department" required>
               <option value="" disabled selected>Select Department</option>
               <c:forEach var="dept" items="${departments}">
-                <option value="${dept.name}">${dept.name}</option>
+                <option value="${fn:escapeXml(dept.name)}">${fn:escapeXml(dept.name)}</option>
               </c:forEach>
             </select>
           </div>

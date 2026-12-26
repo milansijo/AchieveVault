@@ -12,7 +12,7 @@
                 <ol class="breadcrumb mb-1 small text-muted">
                     <li class="breadcrumb-item"><a href="${pageContext.request.contextPath}/dashboard" class="text-decoration-none">Dashboard</a></li>
                     <li class="breadcrumb-item"><a href="${pageContext.request.contextPath}/teacher/students" class="text-decoration-none">My Students</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">${student.name}</li>
+                    <li class="breadcrumb-item active" aria-current="page">${fn:escapeXml(student.name)}</li>
                 </ol>
             </nav>
             <h1 class="h2 fw-bold" style="color: var(--cb-dark);">Student Profile</h1>
@@ -29,32 +29,32 @@
                 <div class="mx-auto mb-3" style="width: 100px; height: 100px;">
                     <c:choose>
                         <c:when test="${not empty student.avatar}">
-                            <img src="${pageContext.request.contextPath}/avatar/${student.avatar}" alt="${student.name}"
+                            <img src="${pageContext.request.contextPath}/avatar/${student.avatar}" alt="${fn:escapeXml(student.name)}"
                                  class="rounded-circle" style="width: 100%; height: 100%; object-fit: cover; border: 3px solid var(--cb-primary-soft);">
                         </c:when>
                         <c:otherwise>
                             <div class="bg-primary bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center w-100 h-100"
                                  style="border: 3px solid var(--cb-primary-soft);">
                                 <span class="fw-bold" style="font-size: 2.5rem; color: var(--cb-primary);">
-                                    ${not empty student.name ? student.name.substring(0,1).toUpperCase() : '?'}
+                                    ${fn:escapeXml(not empty student.name ? student.name.substring(0,1).toUpperCase() : '?')}
                                 </span>
                             </div>
                         </c:otherwise>
                     </c:choose>
                 </div>
-                <h5 class="fw-bold mb-1" style="color: var(--cb-dark);">${student.name}</h5>
-                <p class="text-muted small mb-3">${student.email}</p>
+                <h5 class="fw-bold mb-1" style="color: var(--cb-dark);">${fn:escapeXml(student.name)}</h5>
+                <p class="text-muted small mb-3">${fn:escapeXml(student.email)}</p>
 
                 <c:if test="${not empty student.institution}">
                     <div class="d-flex align-items-center justify-content-center gap-2 mb-1">
                         <i class="bi bi-building text-muted small"></i>
-                        <span class="small text-muted">${student.institution}</span>
+                        <span class="small text-muted">${fn:escapeXml(student.institution)}</span>
                     </div>
                 </c:if>
                 <c:if test="${not empty student.departmentName}">
                     <div class="d-flex align-items-center justify-content-center gap-2 mb-3">
                         <i class="bi bi-mortarboard text-muted small"></i>
-                        <span class="small text-muted">${student.departmentName}</span>
+                        <span class="small text-muted">${fn:escapeXml(student.departmentName)}</span>
                     </div>
                 </c:if>
 
@@ -199,15 +199,15 @@
                                             </div>
                                             <div>
                                                 <h6 class="mb-0 fw-bold d-flex align-items-center gap-2">
-                                                    ${a.title}
+                                                    ${fn:escapeXml(a.title)}
                                                     <c:if test="${not empty a.prizeRank}">
                                                         <span class="badge bg-warning text-dark border border-warning" style="font-size: 0.7em;">
-                                                            <i class="bi bi-award-fill me-1"></i>${a.prizeRank}
+                                                            <i class="bi bi-award-fill me-1"></i>${fn:escapeXml(a.prizeRank)}
                                                         </span>
                                                     </c:if>
                                                 </h6>
                                                 <span class="text-muted small text-truncate d-inline-block" style="max-width:300px;">
-                                                    ${empty a.description ? 'No description provided.' : a.description}
+                                                    ${fn:escapeXml(empty a.description ? 'No description provided.' : a.description)}
                                                 </span>
                                             </div>
                                         </div>
@@ -216,7 +216,7 @@
                                         <div class="d-flex flex-column">
                                             <span class="fw-semibold text-capitalize mb-1" style="font-size: 0.85rem;">${a.type}</span>
                                             <span class="badge bg-light text-dark border text-start w-auto align-self-start">
-                                                ${a.category != null ? a.category.name : 'Uncategorized'}
+                                                ${fn:escapeXml(a.category != null ? a.category.name : 'Uncategorized')}
                                             </span>
                                         </div>
                                     </td>
@@ -224,10 +224,10 @@
                                         <c:choose>
                                             <c:when test="${not empty a.fileName}">
                                                 <div class="d-flex gap-2 align-items-center">
-                                                    <a href="${pageContext.request.contextPath}/files/certificate/${a.id}/${a.fileName}?mode=view" target="_blank" class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 d-inline-flex align-items-center gap-1 text-decoration-none">
+                                                    <a href="${pageContext.request.contextPath}/files/certificate/${a.id}/${fn:escapeXml(a.fileName)}?mode=view" target="_blank" class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 d-inline-flex align-items-center gap-1 text-decoration-none">
                                                         <i class="bi bi-file-earmark-check"></i> View
                                                     </a>
-                                                    <a href="${pageContext.request.contextPath}/files/certificate/${a.id}/${a.fileName}?mode=download" class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 d-inline-flex align-items-center gap-1 text-decoration-none" title="Download">
+                                                    <a href="${pageContext.request.contextPath}/files/certificate/${a.id}/${fn:escapeXml(a.fileName)}?mode=download" class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 d-inline-flex align-items-center gap-1 text-decoration-none" title="Download">
                                                         <i class="bi bi-download"></i> DL
                                                     </a>
                                                 </div>

@@ -44,6 +44,10 @@ public class DashboardServlet extends HttpServlet {
         User user = (User) session.getAttribute("user");
         String userId = user.getId();
         String role = user.getRole();
+        if ("super_admin".equals(role)) {
+            response.sendRedirect(request.getContextPath() + "/superadmin/dashboard");
+            return;
+        }
         request.setAttribute("userRole", role);
 
         // ===== TEACHER / ACADEMIC ADMIN DASHBOARD =====
@@ -128,12 +132,24 @@ public class DashboardServlet extends HttpServlet {
         StringJoiner catLabels = new StringJoiner(",", "[", "]");
         StringJoiner catData = new StringJoiner(",", "[", "]");
         for (Map.Entry<String, Long> entry : categoryCounts.entrySet()) {
-            catLabels.add("'" + entry.getKey().replace("'", "\\'") + "'");
+            catLabels.add(com.jmsolutionss.utils.ServletUtils.jsString(entry.getKey()));
             catData.add(String.valueOf(entry.getValue()));
         }
 
         // --- Recent Achievements (top 5) ---
         List<Achievement> recent = achievements.stream().limit(5).collect(Collectors.toList());
+
+        // --- Highlights (exclude rejected achievements; prefer approved/verified first) ---
+        List<Achievement> highlights = achievements.stream()
+                .filter(a -> !"rejected".equalsIgnoreCase(a.getStatus()))
+                .sorted((a, b) -> {
+                    boolean aApp = "approved".equalsIgnoreCase(a.getStatus()) || "verified".equalsIgnoreCase(a.getStatus());
+                    boolean bApp = "approved".equalsIgnoreCase(b.getStatus()) || "verified".equalsIgnoreCase(b.getStatus());
+                    if (aApp == bApp) return 0;
+                    return aApp ? -1 : 1;
+                })
+                .limit(2)
+                .collect(Collectors.toList());
 
         // Total Activity Points
         int totalActivityPoints = achievementDAO.getTotalActivityPointsByUserId(userId);
@@ -150,6 +166,7 @@ public class DashboardServlet extends HttpServlet {
         request.setAttribute("thisMonthCount", thisMonthCount);
         request.setAttribute("monthChange", monthChange);
         request.setAttribute("recentAchievements", recent);
+        request.setAttribute("highlightAchievements", highlights);
 
         // Chart data as JSON-ready strings
         request.setAttribute("monthlyAcademic", academicArr.toString());

@@ -35,6 +35,8 @@
                         errorMsg = "Your account has been deactivated. Please contact your admin.";
                     } else if (error.startsWith("Google_")) {
                         errorMsg = "Google Sign-In failed. Please try again.";
+                    } else if ("Registration_Disabled".equals(error)) {
+                        errorMsg = "Self-registration is disabled. Please contact your institution's administrator to create an account.";
                     }
                 %>
                     <div class="alert alert-danger py-2 small border-0" role="alert">
@@ -85,10 +87,18 @@
                                     </div>
 
                                     <div class="d-flex justify-content-center">
+                                        <%
+                                            String scheme = request.getHeader("X-Forwarded-Proto");
+                                            if (scheme == null) scheme = request.getScheme();
+                                            String serverName = request.getServerName();
+                                            int serverPort = request.getServerPort();
+                                            String portStr = (serverPort == 80 || serverPort == 443) ? "" : ":" + serverPort;
+                                            String loginUri = scheme + "://" + serverName + portStr + request.getContextPath() + "/GoogleLoginServlet";
+                                        %>
                                         <div id="g_id_onload"
                                             data-client_id="268024990856-8se51cf77tabt4mh9hv3cknjlgjhplsm.apps.googleusercontent.com"
-                                            data-context="signin" data-ux_mode="popup"
-                                            data-login_uri="<%= request.getScheme() + "://" + request.getServerName() + ":" + request.getServerPort() + request.getContextPath() + "/GoogleLoginServlet" %>"
+                                            data-context="signin" data-ux_mode="redirect"
+                                            data-login_uri="<%= loginUri %>"
                                             data-auto_prompt="false">
                                         </div>
                                         <div class="g_id_signin" data-type="standard" data-shape="rectangular"

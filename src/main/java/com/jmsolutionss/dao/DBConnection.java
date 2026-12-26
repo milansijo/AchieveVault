@@ -10,6 +10,13 @@ public class DBConnection {
     private static final String PASSWORD;
 
     static {
+        // Load JDBC driver once at class initialization, not on every getConnection() call
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+        } catch (ClassNotFoundException e) {
+            throw new RuntimeException("MySQL JDBC Driver not found on classpath", e);
+        }
+
         String dbUrl = System.getenv("DB_URL");
         String dbUser = System.getenv("DB_USER");
         String dbPassword = System.getenv("DB_PASSWORD");
@@ -37,11 +44,6 @@ public class DBConnection {
     }
 
     public static Connection getConnection() throws SQLException {
-        try {
-            Class.forName("com.mysql.cj.jdbc.Driver");
-        } catch (ClassNotFoundException e) {
-            throw new SQLException("MySQL JDBC Driver not found", e);
-        }
         return DriverManager.getConnection(URL, USER, PASSWORD);
     }
 }

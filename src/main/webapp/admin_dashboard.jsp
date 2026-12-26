@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib uri="jakarta.tags.core" prefix="c" %>
+<%@ taglib uri="jakarta.tags.functions" prefix="fn" %>
 <jsp:include page="includes/header.jsp" />
 <jsp:include page="includes/sidebar.jsp" />
 
@@ -37,6 +38,18 @@
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
     </c:if>
+    <c:if test="${param.error == 'invalid_status' || param.error == 'access'}">
+        <div class="alert alert-warning alert-dismissible fade show border-0 shadow-sm d-flex align-items-center gap-2" role="alert" style="border-radius: var(--cb-radius);">
+            <i class="bi bi-exclamation-circle-fill fs-5"></i>
+            <div><strong>Not updated.</strong>
+                <c:choose>
+                    <c:when test="${param.error == 'invalid_status'}">This achievement is no longer awaiting your review. It may already have been forwarded, approved, or rejected.</c:when>
+                    <c:otherwise>You can only review achievements from students in your assigned groups.</c:otherwise>
+                </c:choose>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    </c:if>
 
     <c:if test="${adminRole == 'academic_admin'}">
         <div class="card border-0 shadow-sm mb-4" style="border-radius: var(--cb-radius);">
@@ -55,7 +68,7 @@
                         <div class="d-flex flex-wrap gap-2">
                             <c:forEach var="dept" items="${dashboardDepartments}">
                                 <span class="badge bg-light text-dark border px-3 py-2 fw-medium shadow-sm d-flex align-items-center gap-2" style="font-size: 0.9rem;">
-                                    <i class="bi bi-building text-muted"></i> ${dept.name}
+                                    <i class="bi bi-building text-muted"></i> ${fn:escapeXml(dept.name)}
                                 </span>
                             </c:forEach>
                         </div>
@@ -107,11 +120,11 @@
                                     <tr>
                                         <!-- Student Info -->
                                         <td class="px-4 py-3">
-                                            <a href="${pageContext.request.contextPath}/admin/students?action=view&id=${a.userId}" class="fw-bold text-primary text-decoration-none d-block">${not empty a.userName ? a.userName : 'Unknown User'}</a>
-                                            <div class="small text-muted">${not empty a.userEmail ? a.userEmail : 'No email'}</div>
+                                            <a href="${pageContext.request.contextPath}/admin/students?action=view&id=${a.userId}" class="fw-bold text-primary text-decoration-none d-block">${fn:escapeXml(not empty a.userName ? a.userName : 'Unknown User')}</a>
+                                            <div class="small text-muted">${fn:escapeXml(not empty a.userEmail ? a.userEmail : 'No email')}</div>
                                             <c:if test="${not empty a.userDepartment}">
                                                 <div class="mt-1">
-                                                    <span class="badge bg-light text-secondary border" style="font-weight: normal;"><i class="bi bi-building me-1"></i>${a.userDepartment}</span>
+                                                    <span class="badge bg-light text-secondary border" style="font-weight: normal;"><i class="bi bi-building me-1"></i>${fn:escapeXml(a.userDepartment)}</span>
                                                 </div>
                                             </c:if>
                                         </td>
@@ -119,15 +132,15 @@
                                         <!-- Achievement Title & Desc -->
                                         <td class="px-4 py-3">
                                             <div class="fw-semibold text-dark d-flex align-items-center gap-2">
-                                                ${a.title}
+                                                ${fn:escapeXml(a.title)}
                                                 <c:if test="${not empty a.prizeRank}">
                                                     <span class="badge bg-warning text-dark border border-warning" style="font-size: 0.7em;">
-                                                        <i class="bi bi-award-fill me-1"></i>${a.prizeRank}
+                                                        <i class="bi bi-award-fill me-1"></i>${fn:escapeXml(a.prizeRank)}
                                                     </span>
                                                 </c:if>
                                             </div>
-                                            <div class="small text-muted text-truncate" style="max-width: 250px;" title="${a.description}">
-                                                ${not empty a.description ? a.description : 'No description provided.'}
+                                            <div class="small text-muted text-truncate" style="max-width: 250px;" title="${fn:escapeXml(a.description)}">
+                                                ${fn:escapeXml(not empty a.description ? a.description : 'No description provided.')}
                                             </div>
                                         </td>
                                         
@@ -148,7 +161,7 @@
                                             </span>
                                             <div class="small text-muted mt-1">
                                                 <c:if test="${not empty a.category}">
-                                                    <i class="bi ${a.category.icon} me-1"></i>${a.category.name}
+                                                    <i class="bi ${fn:escapeXml(a.category.icon)} me-1"></i>${fn:escapeXml(a.category.name)}
                                                 </c:if>
                                             </div>
                                         </td>
@@ -162,10 +175,10 @@
                                         <td class="px-4 py-3">
                                             <c:if test="${not empty a.documentUrl}">
                                                 <div class="d-flex gap-2">
-                                                    <a href="${pageContext.request.contextPath}/files/certificate/${a.id}/${a.fileName}?mode=view" target="_blank" class="btn btn-sm btn-light border d-flex align-items-center gap-2 flex-grow-1 justify-content-center">
+                                                    <a href="${pageContext.request.contextPath}/files/certificate/${a.id}/${fn:escapeXml(a.fileName)}?mode=view" target="_blank" class="btn btn-sm btn-light border d-flex align-items-center gap-2 flex-grow-1 justify-content-center">
                                                         <i class="bi bi-file-earmark-pdf text-danger"></i> View
                                                     </a>
-                                                    <a href="${pageContext.request.contextPath}/files/certificate/${a.id}/${a.fileName}?mode=download" class="btn btn-sm btn-light border d-flex align-items-center justify-content-center px-2" title="Download">
+                                                    <a href="${pageContext.request.contextPath}/files/certificate/${a.id}/${fn:escapeXml(a.fileName)}?mode=download" class="btn btn-sm btn-light border d-flex align-items-center justify-content-center px-2" title="Download">
                                                         <i class="bi bi-download text-success"></i>
                                                     </a>
                                                 </div>
@@ -235,7 +248,7 @@
                                                                 <input type="hidden" name="id" value="${a.id}">
                                                                 <input type="hidden" name="action" value="approve">
                                                                 <div class="modal-body">
-                                                                  <p>You are about to approve <strong>${a.title}</strong> for ${a.userName}.</p>
+                                                                  <p>You are about to approve <strong>${fn:escapeXml(a.title)}</strong> for ${fn:escapeXml(a.userName)}.</p>
                                                                   <div class="mb-3">
                                                                     <label class="form-label fw-semibold">Activity Points</label>
                                                                     <c:choose>

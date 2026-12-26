@@ -489,8 +489,8 @@
                         </div>
 
                         <c:choose>
-                            <c:when test="${not empty recentAchievements}">
-                                <c:forEach var="highlight" items="${recentAchievements}" end="1">
+                            <c:when test="${not empty highlightAchievements}">
+                                <c:forEach var="highlight" items="${highlightAchievements}" end="1">
                                     <div class="border rounded p-3 bg-light highlight-item mb-2">
                                         <div class="d-flex justify-content-between align-items-start mb-2">
                                             <span class="badge bg-primary"><c:out value="${highlight.category != null ? highlight.category.name : 'Achievement'}" /></span>

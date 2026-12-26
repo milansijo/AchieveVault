@@ -23,7 +23,7 @@ public class EmailService {
         HttpURLConnection conn = (HttpURLConnection) URI.create("https://api.brevo.com/v3/smtp/email").toURL().openConnection();
         
         conn.setRequestMethod("POST");
-        conn.setRequestProperty("api-key", brevoKey);
+        conn.setRequestProperty("api-key", brevoKey.trim());
         conn.setRequestProperty("Content-Type", "application/json");
         conn.setRequestProperty("Accept", "application/json");
         conn.setDoOutput(true);

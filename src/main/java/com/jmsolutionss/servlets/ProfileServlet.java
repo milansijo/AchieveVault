@@ -67,6 +67,14 @@ public class ProfileServlet extends HttpServlet {
             return;
         }
 
+        // Defence in depth: CsrfFilter also validates this token for multipart/form-data requests
+        String sessionToken = (String) session.getAttribute("csrfToken");
+        String requestToken = request.getParameter("csrf_token");
+        if (sessionToken == null || !sessionToken.equals(requestToken)) {
+            response.sendError(HttpServletResponse.SC_FORBIDDEN, "Invalid or missing CSRF token");
+            return;
+        }
+
         User sessionUser = (User) session.getAttribute("user");
         String userId = sessionUser.getId();
 

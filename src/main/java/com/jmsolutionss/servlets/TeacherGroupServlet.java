@@ -144,7 +144,8 @@ public class TeacherGroupServlet extends HttpServlet {
                 break;
             }
         }
-        boolean sameDept = (group.getDepartment() != null && group.getDepartment().equals(teacher.getDepartment()));
+        boolean sameDept = isSameDepartment(group.getDepartment(), group.getDepartmentName(),
+                teacher.getDepartment(), teacher.getDepartmentName());
         if (!isAssigned && !sameDept) {
             response.sendRedirect(request.getContextPath() + "/teacher/groups?error=access");
             return;
@@ -319,7 +320,8 @@ public class TeacherGroupServlet extends HttpServlet {
             User targetTeacher = userDAO.getUserById(teacherId);
             if (targetTeacher != null && "teacher".equals(targetTeacher.getRole())
                     && java.util.Objects.equals(teacher.getInstitution(), targetTeacher.getInstitution())
-                    && java.util.Objects.equals(teacher.getDepartment(), targetTeacher.getDepartment())) {
+                    && isSameDepartment(teacher.getDepartment(), teacher.getDepartmentName(),
+                            targetTeacher.getDepartment(), targetTeacher.getDepartmentName())) {
                 groupDAO.assignTeacherToGroup(groupId, teacherId, teacher.getId());
                 response.sendRedirect(request.getContextPath() + "/teacher/groups?action=detail&groupId=" + groupId + "&success=teacherAssigned");
             } else {
@@ -350,6 +352,13 @@ public class TeacherGroupServlet extends HttpServlet {
     }
 
     // ======================== HELPERS ========================
+
+    private boolean isSameDepartment(String deptA, String deptNameA, String deptB, String deptNameB) {
+        return (deptA != null && !deptA.isEmpty() && deptB != null && deptA.equalsIgnoreCase(deptB))
+                || (deptNameA != null && !deptNameA.isEmpty() && deptNameB != null && deptNameA.equalsIgnoreCase(deptNameB))
+                || (deptNameA != null && !deptNameA.isEmpty() && deptB != null && deptNameA.equalsIgnoreCase(deptB))
+                || (deptA != null && !deptA.isEmpty() && deptNameB != null && deptA.equalsIgnoreCase(deptNameB));
+    }
 
     private boolean verifyAccess(String groupId, User teacher) {
         if (groupId == null || groupId.isEmpty()) return false;

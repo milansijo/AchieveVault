@@ -118,9 +118,9 @@ public class FileServingServlet extends HttpServlet {
         String mode = request.getParameter("mode");
         String contentType = a.getFileType() != null ? a.getFileType() : "application/octet-stream";
         response.setContentType(contentType);
-        if (a.getFileSize() > 0) {
-            response.setContentLengthLong(a.getFileSize());
-        }
+        // Do NOT set Content-Length here: the stored fileSize is the original unencrypted size,
+        // but the file on disk is encrypted (with AES-GCM IV + tag overhead). Since we stream-
+        // decrypt on the fly, the server will use chunked transfer encoding automatically.
         response.setHeader("Accept-Ranges", "none");
         response.setHeader("X-Content-Type-Options", "nosniff");
 

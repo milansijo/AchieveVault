@@ -52,7 +52,7 @@
                         <select class="form-select form-select-sm" name="categoryId">
                             <option value="">All Categories</option>
                             <c:forEach var="cat" items="${categories}">
-                                <option value="${cat.id}" ${filterCategoryId == cat.id ? 'selected' : ''}>${cat.name}</option>
+                                <option value="${cat.id}" ${filterCategoryId == cat.id ? 'selected' : ''}>${fn:escapeXml(cat.name)}</option>
                             </c:forEach>
                         </select>
                     </div>
@@ -95,7 +95,7 @@
                                                             <c:out value="${a.title}" />
                                                             <c:if test="${not empty a.prizeRank}">
                                                                 <span class="badge bg-warning text-dark border border-warning" style="font-size: 0.7em;">
-                                                                    <i class="bi bi-award-fill me-1"></i>${a.prizeRank}
+                                                                    <i class="bi bi-award-fill me-1"></i>${fn:escapeXml(a.prizeRank)}
                                                                 </span>
                                                             </c:if>
                                                         </h6>
@@ -119,7 +119,7 @@
                                                     <c:when test="${not empty a.fileName}">
                                                         <a href="files/certificate?id=${a.id}"
                                                            class="btn btn-sm btn-outline-primary d-inline-flex align-items-center gap-1"
-                                                           title="Download ${a.fileName}">
+                                                           title="Download ${fn:escapeXml(a.fileName)}">
                                                             <c:choose>
                                                                 <c:when test="${a.fileType != null && a.fileType.startsWith('image/')}">
                                                                     <i class="bi bi-file-earmark-image"></i>
@@ -207,8 +207,12 @@
                                                             <div class="modal-footer border-top-0 pt-0">
                                                                 <button type="button" class="btn btn-light border"
                                                                     data-bs-dismiss="modal">Cancel</button>
-                                                                <a href="achievements?action=delete&id=${a.id}"
-                                                                    class="btn btn-danger">Yes, Delete It</a>
+                                                                <form action="achievements" method="POST" class="d-inline">
+                                                                    <input type="hidden" name="csrf_token" value="${sessionScope.csrfToken}">
+                                                                    <input type="hidden" name="action" value="delete">
+                                                                    <input type="hidden" name="id" value="${a.id}">
+                                                                    <button type="submit" class="btn btn-danger">Yes, Delete It</button>
+                                                                </form>
                                                             </div>
                                                         </div>
                                                     </div>

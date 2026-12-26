@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib uri="jakarta.tags.core" prefix="c" %>
+<%@ taglib uri="jakarta.tags.functions" prefix="fn" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -61,7 +62,7 @@
         <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
             <div class="card-header bg-white border-bottom py-3 d-flex align-items-center justify-content-between flex-wrap gap-2">
                 <h6 class="mb-0 fw-semibold text-secondary d-flex align-items-center gap-2">
-                    <i class="bi bi-people"></i> Students in ${sessionScope.user.institution}
+                    <i class="bi bi-people"></i> Students in ${fn:escapeXml(sessionScope.user.institution)}
                 </h6>
                 <div class="d-flex align-items-center gap-2">
                     <div class="input-group" style="max-width: 300px;">
@@ -88,21 +89,21 @@
                     <tbody class="border-top-0">
                         <c:forEach var="student" items="${students}">
                             <tr class="student-row">
-                                <td class="ps-4 py-3 fw-semibold text-dark">${student.name}</td>
-                                <td class="py-3 text-muted">${student.email}</td>
+                                <td class="ps-4 py-3 fw-semibold text-dark">${fn:escapeXml(student.name)}</td>
+                                <td class="py-3 text-muted">${fn:escapeXml(student.email)}</td>
                                 <td class="py-3 text-muted">
                                     <c:choose>
-                                        <c:when test="${not empty student.admissionNumber}">${student.admissionNumber}</c:when>
+                                        <c:when test="${not empty student.admissionNumber}">${fn:escapeXml(student.admissionNumber)}</c:when>
                                         <c:otherwise><span class="text-muted fst-italic">—</span></c:otherwise>
                                     </c:choose>
                                 </td>
                                 <td class="py-3 text-muted">
                                     <c:choose>
-                                        <c:when test="${not empty student.registerNumber}">${student.registerNumber}</c:when>
+                                        <c:when test="${not empty student.registerNumber}">${fn:escapeXml(student.registerNumber)}</c:when>
                                         <c:otherwise><span class="text-muted fst-italic">—</span></c:otherwise>
                                     </c:choose>
                                 </td>
-                                <td class="py-3 text-muted">${not empty student.departmentName ? student.departmentName : '—'}</td>
+                                <td class="py-3 text-muted">${fn:escapeXml(not empty student.departmentName ? student.departmentName : '—')}</td>
                                 <td class="py-3 text-center">
                                     <div class="d-flex justify-content-center gap-2">
                                         <a href="${pageContext.request.contextPath}/admin/students?action=view&id=${student.id}"

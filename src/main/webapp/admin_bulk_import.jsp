@@ -1,9 +1,11 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib uri="jakarta.tags.core" prefix="c" %>
+<%@ taglib uri="jakarta.tags.functions" prefix="fn" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bulk Import - Admin | AchieveVault</title>
     <link rel="icon" type="image/svg+xml" href="${pageContext.request.contextPath}/favicon.svg">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -14,7 +16,7 @@
     <jsp:include page="includes/header.jsp" />
     <jsp:include page="includes/sidebar.jsp" />
 
-            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4 cb-main-content">
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-3 px-md-4 py-4 main-content cb-main-content">
                 <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-4 border-bottom">
                     <h1 class="h2 cb-page-title">Bulk Import Accounts</h1>
                 </div>
@@ -22,7 +24,7 @@
                 <c:if test="${not empty param.success}">
                     <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
                         <i class="bi bi-check-circle-fill me-2"></i>
-                        Successfully created <strong>${param.count}</strong> account(s).
+                        Successfully created <strong>${fn:escapeXml(param.count)}</strong> account(s).
                         <c:if test="${param.type == 'student'}">
                             <hr>
                             <small><i class="bi bi-info-circle"></i> Reminder: Bulk created students are currently ungrouped. They must be manually assigned to student groups before they can use the system effectively.</small>
@@ -33,7 +35,7 @@
 
                 <c:if test="${not empty param.error}">
                     <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
-                        <i class="bi bi-exclamation-triangle-fill me-2"></i> ${param.error}
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i> ${fn:escapeXml(param.error)}
                         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>
                 </c:if>

@@ -32,7 +32,10 @@ public class LoginServlet extends HttpServlet {
             throws ServletException, IOException {
 
         String email = request.getParameter("email");
+        if (email != null) email = email.trim();
+        
         String password = request.getParameter("password");
+        if (password != null) password = password.trim();
 
         User user = userDAO.loginUser(email, password);
 
@@ -47,10 +50,10 @@ public class LoginServlet extends HttpServlet {
             if ("super_admin".equals(user.getRole())) {
                 response.sendRedirect(request.getContextPath() + "/superadmin/dashboard");
             } else {
-                response.sendRedirect("dashboard");
+                response.sendRedirect(request.getContextPath() + "/dashboard");
             }
         } else {
-            response.sendRedirect("login.jsp?error=1");
+            response.sendRedirect(request.getContextPath() + "/login.jsp?error=1");
         }
     }
 }

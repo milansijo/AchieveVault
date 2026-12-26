@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib uri="jakarta.tags.core" prefix="c" %>
+<%@ taglib uri="jakarta.tags.functions" prefix="fn" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -39,14 +40,14 @@
                     <div class="card-header bg-white border-bottom py-3">
                         <h6 class="mb-0 fw-semibold text-secondary d-flex align-items-center gap-2">
                             <i class="bi bi-building"></i> 
-                            Creating under Institution: <span class="text-primary">${sessionScope.user.institution}</span>
+                            Creating under Institution: <span class="text-primary">${fn:escapeXml(sessionScope.user.institution)}</span>
                         </h6>
                     </div>
                     <div class="card-body p-4 p-md-5">
                         
                         <c:if test="${not empty error}">
                             <div class="alert alert-danger alert-dismissible fade show border-0 shadow-sm" role="alert">
-                                <i class="bi bi-exclamation-triangle-fill me-2"></i> ${error}
+                                <i class="bi bi-exclamation-triangle-fill me-2"></i> ${fn:escapeXml(error)}
                                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                             </div>
                         </c:if>
@@ -83,7 +84,7 @@
                                         <select class="form-select" id="department" name="department">
                                             <option value="">Select Department (Optional)...</option>
                                             <c:forEach var="dept" items="${departments}">
-                                                <option value="${dept.id}">${dept.name}</option>
+                                                <option value="${fn:escapeXml(dept.name)}">${fn:escapeXml(dept.name)}</option>
                                             </c:forEach>
                                         </select>
                                         <label for="department">Department</label>
@@ -140,12 +141,37 @@
     <script src="${pageContext.request.contextPath}/js/password-utils.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            // Setup password toggles
-            setupPasswordToggle('password', 'togglePassword');
-            setupPasswordToggle('confirm_password', 'toggleConfirmPassword');
-            
-            // Setup real-time validation
-            setupPasswordValidation('password', 'confirm_password', 'submitBtn');
+            function bindToggle(inputId, btnId) {
+                var input = document.getElementById(inputId);
+                var btn = document.getElementById(btnId);
+                if (!input || !btn) return;
+                btn.addEventListener('click', function() {
+                    var icon = btn.querySelector('i');
+                    if (input.type === 'password') {
+                        input.type = 'text';
+                        if (icon) icon.className = 'bi bi-eye-slash';
+                    } else {
+                        input.type = 'password';
+                        if (icon) icon.className = 'bi bi-eye';
+                    }
+                });
+            }
+            bindToggle('password', 'togglePassword');
+            bindToggle('confirm_password', 'toggleConfirmPassword');
+
+            var pwd = document.getElementById('password');
+            var cfm = document.getElementById('confirm_password');
+            var err = document.getElementById('passwordMatchError');
+            var submitBtn = document.getElementById('submitBtn');
+            function checkMatch() {
+                if (!pwd || !cfm) return;
+                var mismatch = cfm.value.length > 0 && pwd.value !== cfm.value;
+                cfm.classList.toggle('is-invalid', mismatch);
+                if (err) err.style.display = mismatch ? 'block' : '';
+                if (submitBtn) submitBtn.disabled = mismatch;
+            }
+            if (pwd) pwd.addEventListener('input', checkMatch);
+            if (cfm) cfm.addEventListener('input', checkMatch);
         });
     </script>
 </body>

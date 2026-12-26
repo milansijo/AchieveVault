@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
     <%@ taglib uri="jakarta.tags.core" prefix="c" %>
+<%@ taglib uri="jakarta.tags.functions" prefix="fn" %>
         <jsp:include page="includes/header.jsp" />
         <jsp:include page="includes/sidebar.jsp" />
 
@@ -27,14 +28,14 @@
                     <div class="mb-3">
                         <label for="name" class="form-label fw-semibold small text-dark">Goal Name <span
                                 class="text-danger">*</span></label>
-                        <input type="text" class="form-control" id="name" name="name" value="${goal.name}" required>
+                        <input type="text" class="form-control" id="name" name="name" value="${fn:escapeXml(goal.name)}" required>
                     </div>
 
                     <div class="mb-3">
                         <label for="targetMilestone" class="form-label fw-semibold small text-dark">Target Milestone
                             <span class="text-danger">*</span></label>
                         <input type="text" class="form-control" id="targetMilestone" name="targetMilestone"
-                            value="${goal.targetMilestone}" required>
+                            value="${fn:escapeXml(goal.targetMilestone)}" required>
                     </div>
 
                     <div class="mb-3">
@@ -42,7 +43,7 @@
                                 class="text-danger">*</span></label>
                         <select class="form-select" id="categoryId" name="categoryId" required>
                             <c:forEach var="c" items="${categories}">
-                                <option value="${c.id}" ${goal.categoryId==c.id ? 'selected' : '' }>${c.name}</option>
+                                <option value="${c.id}" ${goal.categoryId==c.id ? 'selected' : '' }>${fn:escapeXml(c.name)}</option>
                             </c:forEach>
                         </select>
                     </div>

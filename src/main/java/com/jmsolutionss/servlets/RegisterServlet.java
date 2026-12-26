@@ -38,6 +38,7 @@ public class RegisterServlet extends HttpServlet {
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        response.sendRedirect(request.getContextPath() + "/LoginServlet");
+        // Self-registration is disabled in this platform. Users must be created by administrators.
+        response.sendRedirect(request.getContextPath() + "/login.jsp?error=Registration_Disabled");
     }
 }

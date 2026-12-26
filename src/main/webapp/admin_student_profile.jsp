@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib uri="jakarta.tags.core" prefix="c" %>
+<%@ taglib uri="jakarta.tags.functions" prefix="fn" %>
 <%@ taglib uri="jakarta.tags.fmt" prefix="fmt" %>
 <jsp:include page="includes/header.jsp" />
 <jsp:include page="includes/sidebar.jsp" />
@@ -13,7 +14,7 @@
         <ol class="breadcrumb mb-1 small text-muted">
           <li class="breadcrumb-item"><a href="${pageContext.request.contextPath}/dashboard" class="text-decoration-none">Dashboard</a></li>
           <li class="breadcrumb-item"><a href="${pageContext.request.contextPath}/admin/students" class="text-decoration-none">Students</a></li>
-          <li class="breadcrumb-item active" aria-current="page">${student.name}</li>
+          <li class="breadcrumb-item active" aria-current="page">${fn:escapeXml(student.name)}</li>
         </ol>
       </nav>
       <h1 class="h2 fw-bold" style="color: var(--cb-dark);">
@@ -62,13 +63,13 @@
             <c:otherwise>
               <div class="rounded-circle border border-4 border-white shadow-sm d-flex align-items-center justify-content-center mx-auto"
                    style="width: 90px; height: 90px; background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff; font-size: 2rem; font-weight: 700;">
-                ${student.name.substring(0,1).toUpperCase()}
+                ${fn:escapeXml(student.name.substring(0,1).toUpperCase())}
               </div>
             </c:otherwise>
           </c:choose>
 
-          <h4 class="fw-bold mt-3 mb-1" style="color: var(--cb-dark);">${student.name}</h4>
-          <p class="text-muted mb-2 small">${student.email}</p>
+          <h4 class="fw-bold mt-3 mb-1" style="color: var(--cb-dark);">${fn:escapeXml(student.name)}</h4>
+          <p class="text-muted mb-2 small">${fn:escapeXml(student.email)}</p>
           <c:choose>
             <c:when test="${student.active}">
               <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3">Active</span>
@@ -87,7 +88,7 @@
                 <i class="bi bi-building text-muted mt-1" style="font-size: 1rem;"></i>
                 <div>
                   <div class="text-muted small fw-medium">Institution</div>
-                  <div class="fw-semibold text-dark">${student.institution}</div>
+                  <div class="fw-semibold text-dark">${fn:escapeXml(student.institution)}</div>
                 </div>
               </li>
             </c:if>
@@ -96,7 +97,7 @@
                 <i class="bi bi-mortarboard text-muted mt-1" style="font-size: 1rem;"></i>
                 <div>
                   <div class="text-muted small fw-medium">Department</div>
-                  <div class="fw-semibold text-dark">${student.departmentName}</div>
+                  <div class="fw-semibold text-dark">${fn:escapeXml(student.departmentName)}</div>
                 </div>
               </li>
             </c:if>
@@ -105,7 +106,7 @@
                 <i class="bi bi-hash text-muted mt-1" style="font-size: 1rem;"></i>
                 <div>
                   <div class="text-muted small fw-medium">Admission Number</div>
-                  <div class="fw-semibold text-dark">${student.admissionNumber}</div>
+                  <div class="fw-semibold text-dark">${fn:escapeXml(student.admissionNumber)}</div>
                 </div>
               </li>
             </c:if>
@@ -114,7 +115,7 @@
                 <i class="bi bi-card-text text-muted mt-1" style="font-size: 1rem;"></i>
                 <div>
                   <div class="text-muted small fw-medium">Register Number</div>
-                  <div class="fw-semibold text-dark">${student.registerNumber}</div>
+                  <div class="fw-semibold text-dark">${fn:escapeXml(student.registerNumber)}</div>
                 </div>
               </li>
             </c:if>
@@ -123,7 +124,7 @@
                 <i class="bi bi-journal-bookmark text-muted mt-1" style="font-size: 1rem;"></i>
                 <div>
                   <div class="text-muted small fw-medium">Course</div>
-                  <div class="fw-semibold text-dark">${studentCourse.name}</div>
+                  <div class="fw-semibold text-dark">${fn:escapeXml(studentCourse.name)}</div>
                 </div>
               </li>
             </c:if>
@@ -132,9 +133,9 @@
                 <i class="bi bi-people text-muted mt-1" style="font-size: 1rem;"></i>
                 <div>
                   <div class="text-muted small fw-medium">Group</div>
-                  <div class="fw-semibold text-dark">${studentGroup.groupName}</div>
+                  <div class="fw-semibold text-dark">${fn:escapeXml(studentGroup.groupName)}</div>
                   <c:if test="${not empty student.departmentName}">
-                    <span class="small text-muted">${student.departmentName}</span>
+                    <span class="small text-muted">${fn:escapeXml(student.departmentName)}</span>
                   </c:if>
                   <c:if test="${not empty studentGroup.academicYear}">
                     <div class="text-muted small">${studentGroup.academicYear}</div>
@@ -286,20 +287,20 @@ function filterAchievements() {
                     <c:forEach var="ach" items="${achievements}">
                       <tr class="achievement-row" data-status="${ach.status}">
                         <td class="px-4 py-3">
-                          <div class="fw-semibold text-dark">${ach.title}</div>
+                          <div class="fw-semibold text-dark">${fn:escapeXml(ach.title)}</div>
                           <c:if test="${not empty ach.description}">
-                            <div class="text-muted small text-truncate" style="max-width: 250px;">${ach.description}</div>
+                            <div class="text-muted small text-truncate" style="max-width: 250px;">${fn:escapeXml(ach.description)}</div>
                           </c:if>
                         </td>
-                        <td class="px-4 py-3 text-muted">${not empty ach.category ? ach.category.name : '—'}</td>
+                        <td class="px-4 py-3 text-muted">${fn:escapeXml(not empty ach.category ? ach.category.name : '—')}</td>
                         <td class="px-4 py-3">
                             <c:choose>
                                 <c:when test="${not empty ach.fileName}">
                                     <div class="d-flex gap-2 align-items-center">
-                                        <a href="${pageContext.request.contextPath}/files/certificate/${ach.id}/${ach.fileName}?mode=view" target="_blank" class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 d-inline-flex align-items-center gap-1 text-decoration-none">
+                                        <a href="${pageContext.request.contextPath}/files/certificate/${ach.id}/${fn:escapeXml(ach.fileName)}?mode=view" target="_blank" class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 d-inline-flex align-items-center gap-1 text-decoration-none">
                                             <i class="bi bi-file-earmark-check"></i> View
                                         </a>
-                                        <a href="${pageContext.request.contextPath}/files/certificate/${ach.id}/${ach.fileName}?mode=download" class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 d-inline-flex align-items-center gap-1 text-decoration-none" title="Download">
+                                        <a href="${pageContext.request.contextPath}/files/certificate/${ach.id}/${fn:escapeXml(ach.fileName)}?mode=download" class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 d-inline-flex align-items-center gap-1 text-decoration-none" title="Download">
                                             <i class="bi bi-download"></i> DL
                                         </a>
                                     </div>
@@ -369,26 +370,27 @@ function filterAchievements() {
         <div class="modal-body">
           <div class="mb-3">
             <label for="editStudentName" class="form-label fw-medium">Full Name</label>
-            <input type="text" class="form-control" id="editStudentName" name="name" value="${student.name}" required>
+            <input type="text" class="form-control" id="editStudentName" name="name" value="${fn:escapeXml(student.name)}" required>
           </div>
           <div class="mb-3">
             <label for="editStudentEmail" class="form-label fw-medium">Email Address</label>
-            <input type="email" class="form-control" id="editStudentEmail" name="email" value="${student.email}" required>
+            <input type="email" class="form-control" id="editStudentEmail" name="email" value="${fn:escapeXml(student.email)}" required>
           </div>
           <div class="mb-3">
             <label for="editStudentAdmission" class="form-label fw-medium">Admission Number</label>
-            <input type="text" class="form-control" id="editStudentAdmission" name="admission_number" value="${student.admissionNumber}" required>
+            <input type="text" class="form-control" id="editStudentAdmission" name="admission_number" value="${fn:escapeXml(student.admissionNumber)}" required>
           </div>
           <div class="mb-3">
             <label for="editStudentRegister" class="form-label fw-medium">Register Number</label>
-            <input type="text" class="form-control" id="editStudentRegister" name="register_number" value="${student.registerNumber}" required>
+            <input type="text" class="form-control" id="editStudentRegister" name="register_number" value="${fn:escapeXml(student.registerNumber)}" required>
           </div>
           <div class="mb-3">
             <label for="editStudentDepartment" class="form-label fw-medium">Department</label>
             <select class="form-select" id="editStudentDepartment" name="department" required>
               <option value="" disabled>Select Department</option>
               <c:forEach var="dept" items="${departments}">
-                  <option value="${dept.id}" ${student.department == dept.id ? 'selected' : ''}>${dept.name}</option>
+                  <c:set var="deptIdStr">${dept.id}</c:set>
+                  <option value="${fn:escapeXml(dept.name)}" ${fn:escapeXml(student.department == deptIdStr || student.department == dept.name ? 'selected' : '')}>${fn:escapeXml(dept.name)}</option>
               </c:forEach>
             </select>
           </div>

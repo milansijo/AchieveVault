@@ -66,10 +66,23 @@ public class ExportServlet extends HttpServlet {
             return;
         }
 
-        // For teachers, also check department match
+        // For teachers, allow if assigned to the group OR department matches (comparing ID and resolved name)
         if ("teacher".equals(role)) {
-            if (currentUser.getDepartment() != null && !currentUser.getDepartment().isEmpty()) {
-                if (group.getDepartment() != null && !group.getDepartment().equals(currentUser.getDepartment())) {
+            boolean isAssigned = groupDAO.getGroupsByTeacherId(currentUser.getId()).stream()
+                    .anyMatch(g -> groupId.equals(g.getId()));
+            if (!isAssigned) {
+                String tDept = currentUser.getDepartment();
+                String tDeptName = currentUser.getDepartmentName();
+                String gDept = group.getDepartment();
+                String gDeptName = group.getDepartmentName();
+                boolean deptKnown = (tDept != null && !tDept.isEmpty()) || (tDeptName != null && !tDeptName.isEmpty());
+                boolean gDeptKnown = (gDept != null && !gDept.isEmpty()) || (gDeptName != null && !gDeptName.isEmpty());
+                boolean matches = !deptKnown || !gDeptKnown
+                        || (gDept != null && tDept != null && gDept.equalsIgnoreCase(tDept))
+                        || (gDeptName != null && tDeptName != null && gDeptName.equalsIgnoreCase(tDeptName))
+                        || (gDeptName != null && tDept != null && gDeptName.equalsIgnoreCase(tDept))
+                        || (gDept != null && tDeptName != null && gDept.equalsIgnoreCase(tDeptName));
+                if (!matches) {
                     response.sendError(HttpServletResponse.SC_FORBIDDEN, "You cannot export data from a group outside your department.");
                     return;
                 }

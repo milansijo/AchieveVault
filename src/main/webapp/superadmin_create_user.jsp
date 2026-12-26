@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib uri="jakarta.tags.core" prefix="c" %>
+<%@ taglib uri="jakarta.tags.functions" prefix="fn" %>
 <jsp:include page="includes/header.jsp" />
 <jsp:include page="includes/sidebar.jsp" />
 
@@ -32,7 +33,7 @@
   <c:if test="${not empty error}">
     <div class="alert alert-danger border-0 shadow-sm d-flex align-items-center gap-2" role="alert" style="border-radius: var(--cb-radius);">
       <i class="bi bi-exclamation-triangle-fill"></i>
-      <div>${error}</div>
+      <div>${fn:escapeXml(error)}</div>
     </div>
   </c:if>
 
@@ -85,9 +86,9 @@
               <select name="institution" id="institution" class="form-select" required>
                 <option value="" data-id="">-- Select Institution --</option>
                 <c:forEach items="${institutionList}" var="inst">
-                  <option value="${inst.name}" data-id="${inst.id}"
+                  <option value="${fn:escapeXml(inst.name)}" data-id="${inst.id}"
                     <c:if test="${inst.name == param.institution}">selected</c:if>
-                  >${inst.name}</option>
+                  >${fn:escapeXml(inst.name)}</option>
                 </c:forEach>
               </select>
             </div>

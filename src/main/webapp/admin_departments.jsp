@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib uri="jakarta.tags.core" prefix="c" %>
+<%@ taglib uri="jakarta.tags.functions" prefix="fn" %>
 <jsp:include page="includes/header.jsp" />
 <jsp:include page="includes/sidebar.jsp" />
 
@@ -84,7 +85,7 @@
                                         <td class="px-4 py-3 text-end">
                                             <div class="d-flex justify-content-end gap-2">
                                                 <button type="button" class="btn btn-sm btn-outline-primary"
-                                                        onclick="toggleEdit(${dept.id}, '${dept.name.replace('\'', '\\\'')}')">
+                                                        data-arg0="${fn:escapeXml(dept.name)}" onclick="toggleEdit(${dept.id}, this.dataset.arg0)">
                                                     <i class="bi bi-pencil me-1"></i>Edit
                                                 </button>
                                                 <form action="${pageContext.request.contextPath}/admin/departments" method="POST" class="d-inline">
@@ -128,7 +129,7 @@
     <input type="hidden" name="csrf_token" value="${sessionScope.csrfToken}">
                                                 <input type="hidden" name="action" value="edit">
                                                 <input type="hidden" name="departmentId" value="${dept.id}">
-                                                <input type="text" name="name" value="${dept.name}" class="form-control form-control-sm" required>
+                                                <input type="text" name="name" value="${fn:escapeXml(dept.name)}" class="form-control form-control-sm" required>
                                                 <button type="submit" class="btn btn-sm btn-success">
                                                     <i class="bi bi-check-lg me-1"></i>Save
                                                 </button>

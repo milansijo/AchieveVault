@@ -1,10 +1,19 @@
 # Compiled class file
 *.class
 bin/
+build/
+sources.txt
 
 # Log file
 *.log
 catalina.out
+
+# Python / Test caches & generated reports
+__pycache__/
+*.pyc
+.pytest_cache/
+tests/reports/
+tests/tests/
 
 # Package Files
 *.jar

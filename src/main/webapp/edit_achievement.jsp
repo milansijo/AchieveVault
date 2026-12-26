@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
     <%@ taglib uri="jakarta.tags.core" prefix="c" %>
+<%@ taglib uri="jakarta.tags.functions" prefix="fn" %>
         <jsp:include page="includes/header.jsp" />
         <jsp:include page="includes/sidebar.jsp" />
 
@@ -38,7 +39,7 @@
                         <div class="col-md-12 mb-3">
                             <label for="title" class="form-label fw-semibold small text-dark">Achievement Title <span
                                     class="text-danger">*</span></label>
-                            <input type="text" class="form-control" id="title" name="title" value="${achievement.title}"
+                            <input type="text" class="form-control" id="title" name="title" value="<c:out value='${achievement.title}' />"
                                 required>
                         </div>
                     </div>
@@ -49,7 +50,7 @@
                                     class="text-danger">*</span></label>
                             <select class="form-select" id="categoryId" name="categoryId" required onchange="var t = this.options[this.selectedIndex].dataset.type || ''; document.getElementById('type_display').value = t; document.getElementById('type_hidden').value = t;">
                                 <c:forEach var="c" items="${categories}">
-                                    <option value="${c.id}" data-type="${c.type}" ${achievement.categoryId==c.id ? 'selected' : '' }>${c.name}
+                                    <option value="${c.id}" data-type="${c.type}" ${achievement.categoryId==c.id ? 'selected' : '' }>${fn:escapeXml(c.name)}
                                     </option>
                                 </c:forEach>
                             </select>
@@ -93,7 +94,7 @@
                                         </c:otherwise>
                                     </c:choose>
                                     <div>
-                                        <h6 class="mb-0 fw-semibold">${achievement.fileName}</h6>
+                                        <h6 class="mb-0 fw-semibold">${fn:escapeXml(achievement.fileName)}</h6>
                                         <span class="small text-muted">${achievement.formattedFileSize}</span>
                                     </div>
                                 </div>
@@ -125,7 +126,7 @@
                                    id="certificateFile" name="certificateFile"
                                    accept=".pdf,.jpg,.jpeg,.png,.gif,.doc,.docx"
                                    style="top:0;left:0;cursor:pointer;"
-                                   onchange="showFileInfo(this)" ${not empty achievement.fileName ? '' : 'required'}>
+                                   onchange="showFileInfo(this)" ${fn:escapeXml(not empty achievement.fileName ? '' : 'required')}>
                             <div id="uploadPlaceholder">
                                 <i class="bi bi-file-earmark-arrow-up fs-1 text-primary opacity-75"></i>
                                 <p class="mb-1 fw-semibold text-dark mt-2">Click to upload or drag & drop</p>
@@ -146,25 +147,25 @@
                         <label for="description" class="form-label fw-semibold small text-dark">Brief Description <span
                                 class="text-muted fw-normal">(Optional)</span></label>
                         <textarea class="form-control" id="description" name="description" rows="3"
-                            >${achievement.description}</textarea>
+                            >${fn:escapeXml(achievement.description)}</textarea>
                     </div>
 
 
                     <div class="mb-4">
                         <div class="form-check form-switch mb-3">
                             <input class="form-check-input" type="checkbox" role="switch" id="isPrizeWinning"
-                                name="isPrizeWinning" value="true" onchange="togglePrizeDropdown()" ${achievement.prizeRank != null && achievement.prizeRank != '' ? 'checked' : ''}>
+                                name="isPrizeWinning" value="true" onchange="togglePrizeDropdown()" ${fn:escapeXml(achievement.prizeRank != null && achievement.prizeRank != '' ? 'checked' : '')}>
                             <label class="form-check-label small fw-semibold text-dark ms-1" for="isPrizeWinning">
                                 Is this a prize-winning certificate / achievement?
                             </label>
                         </div>
-                        <div id="prizeRankContainer" class="${achievement.prizeRank != null && achievement.prizeRank != '' ? '' : 'd-none'}">
+                        <div id="prizeRankContainer" class="${fn:escapeXml(achievement.prizeRank != null && achievement.prizeRank != '' ? '' : 'd-none')}">
                             <label for="prizeRank" class="form-label fw-semibold small text-dark">Prize Rank</label>
-                            <select class="form-select" id="prizeRank" name="prizeRank" ${achievement.prizeRank != null && achievement.prizeRank != '' ? 'required' : ''}>
-                                <option value="" disabled ${achievement.prizeRank == null || achievement.prizeRank == '' ? 'selected' : ''}>Select prize rank</option>
-                                <option value="First Prize" ${achievement.prizeRank == 'First Prize' ? 'selected' : ''}>First Prize</option>
-                                <option value="Second Prize" ${achievement.prizeRank == 'Second Prize' ? 'selected' : ''}>Second Prize</option>
-                                <option value="Third Prize" ${achievement.prizeRank == 'Third Prize' ? 'selected' : ''}>Third Prize</option>
+                            <select class="form-select" id="prizeRank" name="prizeRank" ${fn:escapeXml(achievement.prizeRank != null && achievement.prizeRank != '' ? 'required' : '')}>
+                                <option value="" disabled ${fn:escapeXml(achievement.prizeRank == null || achievement.prizeRank == '' ? 'selected' : '')}>Select prize rank</option>
+                                <option value="First Prize" ${fn:escapeXml(achievement.prizeRank == 'First Prize' ? 'selected' : '')}>First Prize</option>
+                                <option value="Second Prize" ${fn:escapeXml(achievement.prizeRank == 'Second Prize' ? 'selected' : '')}>Second Prize</option>
+                                <option value="Third Prize" ${fn:escapeXml(achievement.prizeRank == 'Third Prize' ? 'selected' : '')}>Third Prize</option>
                             </select>
                         </div>
                     </div>

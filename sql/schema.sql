@@ -13,7 +13,11 @@ CREATE TABLE IF NOT EXISTS users (
     admission_number VARCHAR(50),
     register_number VARCHAR(50),
     profile_completeness INT DEFAULT 0,
+    course_id VARCHAR(50),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    is_active BOOLEAN DEFAULT TRUE,
+    created_by VARCHAR(50),
+    temp_password VARCHAR(255),
     UNIQUE (institution, admission_number),
     UNIQUE (institution, register_number)
 );
@@ -34,6 +38,7 @@ CREATE TABLE IF NOT EXISTS achievements (
     category_id VARCHAR(50) NOT NULL,
     description TEXT,
     status ENUM('verified', 'pending', 'rejected', 'forwarded', 'approved') DEFAULT 'pending',
+    activity_points INT DEFAULT 0,
     date DATE NOT NULL,
     document_url VARCHAR(255),
     file_name VARCHAR(255),
@@ -102,22 +107,31 @@ INSERT INTO categories (id, name, type, icon) VALUES
 ('cat-prof-4', 'Publications', 'professional', 'bi-book')
 ON DUPLICATE KEY UPDATE name=VALUES(name);
 
--- Migration: Add file columns if upgrading existing database
--- ALTER TABLE achievements ADD COLUMN file_name VARCHAR(255) AFTER document_url;
--- ALTER TABLE achievements ADD COLUMN file_type VARCHAR(100) AFTER file_name;
--- ALTER TABLE achievements ADD COLUMN file_size BIGINT DEFAULT 0 AFTER file_type;
--- ALTER TABLE achievements ADD INDEX idx_user_date (user_id, date);
--- ALTER TABLE achievements ADD INDEX idx_user_type (user_id, type);
--- ALTER TABLE achievements ADD INDEX idx_user_status (user_id, status);
--- ALTER TABLE achievements ADD INDEX idx_user_status (user_id, status);
--- ALTER TABLE achievements ADD INDEX idx_user_category (user_id, category_id);
--- ALTER TABLE achievements ADD COLUMN prize_rank VARCHAR(50) DEFAULT NULL AFTER notes;
+-- ============================================================
+-- NOTIFICATIONS
+-- ============================================================
 
--- Migration: Add admission_number and register_number to users table
--- ALTER TABLE users ADD COLUMN admission_number VARCHAR(50) AFTER department;
--- ALTER TABLE users ADD COLUMN register_number VARCHAR(50) AFTER admission_number;
--- ALTER TABLE users ADD UNIQUE (institution, admission_number);
--- ALTER TABLE users ADD UNIQUE (institution, register_number);
+CREATE TABLE IF NOT EXISTS notifications (
+    id VARCHAR(50) PRIMARY KEY,
+    user_id VARCHAR(50) NOT NULL,
+    title VARCHAR(255),
+    message TEXT,
+    is_read BOOLEAN DEFAULT FALSE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- ============================================================
+-- PASSWORD RESETS
+-- ============================================================
+
+CREATE TABLE IF NOT EXISTS password_resets (
+    token VARCHAR(255) PRIMARY KEY,
+    user_id VARCHAR(50) NOT NULL,
+    expiry_timestamp TIMESTAMP NOT NULL,
+    is_used BOOLEAN DEFAULT FALSE,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
 
 -- ============================================================
 -- INSTITUTION MANAGEMENT (Super Admin — Dynamic Registration)
@@ -144,18 +158,9 @@ CREATE TABLE IF NOT EXISTS courses (
     FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE SET NULL
 );
 
--- Migration: link each student to a course
--- ALTER TABLE users ADD COLUMN course_id VARCHAR(50);
--- ALTER TABLE users ADD FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE SET NULL;
-
 -- ============================================================
 -- SUPER ADMIN MODULE TABLES (Phase 1)
 -- ============================================================
-
--- Modify users table: add is_active, created_by, and update role
--- ALTER TABLE users MODIFY COLUMN role VARCHAR(50) DEFAULT 'user';
--- ALTER TABLE users ADD COLUMN is_active BOOLEAN DEFAULT TRUE;
--- ALTER TABLE users ADD COLUMN created_by VARCHAR(50);
 
 -- Student groups (e.g., MCA 2024-2026, MBA Batch 2025)
 CREATE TABLE IF NOT EXISTS student_groups (

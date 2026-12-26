@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib uri="jakarta.tags.core" prefix="c" %>
+<%@ taglib uri="jakarta.tags.functions" prefix="fn" %>
 <jsp:include page="includes/header.jsp" />
 <jsp:include page="includes/sidebar.jsp" />
 
@@ -11,16 +12,16 @@
         <ol class="breadcrumb mb-1 small text-muted">
           <li class="breadcrumb-item"><a href="${pageContext.request.contextPath}/dashboard" class="text-decoration-none">Dashboard</a></li>
           <li class="breadcrumb-item"><a href="${pageContext.request.contextPath}/admin/groups" class="text-decoration-none">Student Groups</a></li>
-          <li class="breadcrumb-item active" aria-current="page">${group.groupName}</li>
+          <li class="breadcrumb-item active" aria-current="page">${fn:escapeXml(group.groupName)}</li>
         </ol>
       </nav>
       <h1 class="h2 fw-bold" style="color: var(--cb-dark);">
-        ${group.groupName}
+        ${fn:escapeXml(group.groupName)}
         <c:if test="${not empty group.departmentName}">
-          <span class="badge bg-info bg-opacity-10 text-info fw-semibold ms-2 align-middle" style="font-size: 0.9rem;">${group.departmentName}</span>
+          <span class="badge bg-info bg-opacity-10 text-info fw-semibold ms-2 align-middle" style="font-size: 0.9rem;">${fn:escapeXml(group.departmentName)}</span>
         </c:if>
       </h1>
-      <p class="text-muted mb-0">${group.course} &mdash; ${group.academicYear}</p>
+      <p class="text-muted mb-0">${fn:escapeXml(group.course)} &mdash; ${group.academicYear}</p>
     </div>
     <div class="d-flex gap-2">
       <div class="dropdown">
@@ -60,7 +61,7 @@
 
   <div class="row g-4">
     <!-- Left Column: Students -->
-    <div class="col-lg-7">
+    <div class="col-lg-8">
       <!-- Current Members -->
       <div class="card border-0 shadow-sm mb-4" style="border-radius: var(--cb-radius);">
         <div class="card-header bg-white border-bottom-0 pt-3 pb-0 px-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
@@ -72,26 +73,26 @@
         </div>
         <div class="card-body p-0">
           <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0" style="font-size: 0.93rem;">
+            <table class="table table-hover align-middle mb-0" style="font-size: 0.85rem;">
               <thead class="table-light">
                 <tr>
-                  <th class="py-2 px-4 fw-semibold text-muted">Name</th>
-                  <th class="py-2 px-4 fw-semibold text-muted">Email</th>
-                  <th class="py-2 px-4 fw-semibold text-muted">Admission No.</th>
-                  <th class="py-2 px-4 fw-semibold text-muted">Register No.</th>
-                  <th class="py-2 px-4 fw-semibold text-muted">Department</th>
-                  <th class="py-2 px-4 fw-semibold text-muted text-end">Remove</th>
+                  <th class="py-2 px-3 fw-semibold text-muted">Name</th>
+                  <th class="py-2 px-3 fw-semibold text-muted">Email</th>
+                  <th class="py-2 px-3 fw-semibold text-muted">Adm No.</th>
+                  <th class="py-2 px-3 fw-semibold text-muted">Reg No.</th>
+                  <th class="py-2 px-3 fw-semibold text-muted">Department</th>
+                  <th class="py-2 px-3 fw-semibold text-muted text-end">Remove</th>
                 </tr>
               </thead>
               <tbody>
                 <c:forEach var="m" items="${members}">
                   <tr>
-                    <td class="px-4 py-2 fw-semibold text-dark member-name">${m.name}</td>
-                    <td class="px-4 py-2 text-muted">${m.email}</td>
-                    <td class="px-4 py-2 text-muted member-admission">${not empty m.admissionNumber ? m.admissionNumber : '-'}</td>
-                    <td class="px-4 py-2 text-muted member-register">${not empty m.registerNumber ? m.registerNumber : '-'}</td>
-                    <td class="px-4 py-2 text-muted">${not empty m.departmentName ? m.departmentName : ''}</td>
-                    <td class="px-4 py-2 text-end">
+                    <td class="px-3 py-2 fw-semibold text-dark member-name">${fn:escapeXml(m.name)}</td>
+                    <td class="px-3 py-2 text-muted">${fn:escapeXml(m.email)}</td>
+                    <td class="px-3 py-2 text-muted member-admission">${fn:escapeXml(not empty m.admissionNumber ? m.admissionNumber : '-')}</td>
+                    <td class="px-3 py-2 text-muted member-register">${fn:escapeXml(not empty m.registerNumber ? m.registerNumber : '-')}</td>
+                    <td class="px-3 py-2 text-muted">${fn:escapeXml(not empty m.departmentName ? m.departmentName : '')}</td>
+                    <td class="px-3 py-2 text-end">
                       <form action="${pageContext.request.contextPath}/admin/groups" method="POST" class="d-inline">
                         <input type="hidden" name="csrf_token" value="${sessionScope.csrfToken}">
                         <input type="hidden" name="action" value="removeStudent">
@@ -148,30 +149,30 @@
               <input type="hidden" name="action" value="addStudents">
               <input type="hidden" name="groupId" value="${group.id}">
               <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
-                <table class="table table-hover align-middle mb-0" style="font-size: 0.93rem;" id="unassignedStudentsTable">
+                <table class="table table-hover align-middle mb-0" style="font-size: 0.85rem;" id="unassignedStudentsTable">
                   <thead class="table-light position-sticky top-0" style="z-index: 1;">
                     <tr>
-                      <th class="py-2 px-4" style="width: 40px;">
+                      <th class="py-2 px-3" style="width: 36px;">
                         <input type="checkbox" id="selectAll" onclick="toggleAll(this)">
                       </th>
-                      <th class="py-2 px-4 fw-semibold text-muted">Name</th>
-                      <th class="py-2 px-4 fw-semibold text-muted">Email</th>
-                      <th class="py-2 px-4 fw-semibold text-muted">Admission No.</th>
-                      <th class="py-2 px-4 fw-semibold text-muted">Register No.</th>
-                      <th class="py-2 px-4 fw-semibold text-muted">Department</th>
+                      <th class="py-2 px-3 fw-semibold text-muted">Name</th>
+                      <th class="py-2 px-3 fw-semibold text-muted">Email</th>
+                      <th class="py-2 px-3 fw-semibold text-muted">Adm No.</th>
+                      <th class="py-2 px-3 fw-semibold text-muted">Reg No.</th>
+                      <th class="py-2 px-3 fw-semibold text-muted">Department</th>
                     </tr>
                   </thead>
                   <tbody>
                     <c:forEach var="u" items="${unassigned}">
                       <tr class="student-row">
-                        <td class="px-4 py-2">
+                        <td class="px-3 py-2">
                           <input type="checkbox" name="studentIds" value="${u.id}" class="student-cb">
                         </td>
-                        <td class="px-4 py-2 fw-semibold text-dark student-name">${u.name}</td>
-                        <td class="px-4 py-2 text-muted">${u.email}</td>
-                        <td class="px-4 py-2 text-muted student-admission">${not empty u.admissionNumber ? u.admissionNumber : '-'}</td>
-                        <td class="px-4 py-2 text-muted student-register">${not empty u.registerNumber ? u.registerNumber : '-'}</td>
-                        <td class="px-4 py-2 text-muted">${not empty u.departmentName ? u.departmentName : ''}</td>
+                        <td class="px-3 py-2 fw-semibold text-dark student-name">${fn:escapeXml(u.name)}</td>
+                        <td class="px-3 py-2 text-muted">${fn:escapeXml(u.email)}</td>
+                        <td class="px-3 py-2 text-muted student-admission">${fn:escapeXml(not empty u.admissionNumber ? u.admissionNumber : '-')}</td>
+                        <td class="px-3 py-2 text-muted student-register">${fn:escapeXml(not empty u.registerNumber ? u.registerNumber : '-')}</td>
+                        <td class="px-3 py-2 text-muted">${fn:escapeXml(not empty u.departmentName ? u.departmentName : '')}</td>
                       </tr>
                     </c:forEach>
                   </tbody>
@@ -187,7 +188,7 @@
     </div>
 
     <!-- Right Column: Teachers -->
-    <div class="col-lg-5">
+    <div class="col-lg-4">
       <!-- Assigned Teachers -->
       <div class="card border-0 shadow-sm mb-4" style="border-radius: var(--cb-radius);">
         <div class="card-header bg-white border-bottom-0 pt-3 pb-0 px-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
@@ -206,8 +207,8 @@
               <c:forEach var="t" items="${assignedTeachers}">
                 <div class="d-flex justify-content-between align-items-center py-2 border-bottom teacher-row">
                   <div>
-                    <div class="fw-semibold text-dark teacher-name">${t.name}</div>
-                    <div class="small text-muted teacher-email">${t.email}</div>
+                    <div class="fw-semibold text-dark teacher-name">${fn:escapeXml(t.name)}</div>
+                    <div class="small text-muted teacher-email">${fn:escapeXml(t.email)}</div>
                   </div>
                   <form action="${pageContext.request.contextPath}/admin/groups" method="POST" class="d-inline">
                     <input type="hidden" name="csrf_token" value="${sessionScope.csrfToken}">
@@ -259,7 +260,7 @@
                 <select name="teacherId" class="form-select" required>
                   <option value="">Select a teacher...</option>
                   <c:forEach var="t" items="${availableTeachers}">
-                    <option value="${t.id}">${t.name} (${t.email})</option>
+                    <option value="${t.id}">${fn:escapeXml(t.name)} (${fn:escapeXml(t.email)})</option>
                   </c:forEach>
                 </select>
               </div>
@@ -282,7 +283,7 @@
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
-          Are you sure you want to delete the student group <strong>"${group.groupName}"</strong>?
+          Are you sure you want to delete the student group <strong>"${fn:escapeXml(group.groupName)}"</strong>?
           <br><br>
           <span class="text-muted small">All its assignments will also be permanently deleted. This action cannot be undone.</span>
         </div>

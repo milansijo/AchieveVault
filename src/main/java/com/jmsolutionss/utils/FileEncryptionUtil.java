@@ -61,9 +61,9 @@ public class FileEncryptionUtil {
     public static void decryptStream(InputStream in, OutputStream out) throws Exception {
         byte[] secretKey = getSecretKey();
 
-        // 1. Read the IV from the beginning of the file
+        // 1. Read the full IV from the beginning of the file (handles chunked streams safely)
         byte[] iv = new byte[IV_LENGTH];
-        int bytesRead = in.read(iv);
+        int bytesRead = in.readNBytes(iv, 0, IV_LENGTH);
         if (bytesRead < IV_LENGTH) {
             throw new Exception("File is too short to contain an IV or is not encrypted.");
         }

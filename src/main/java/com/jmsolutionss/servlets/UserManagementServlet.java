@@ -91,6 +91,8 @@ public class UserManagementServlet extends HttpServlet {
             handleResetPassword(request, response);
         } else if ("editAdmin".equals(action)) {
             handleEditAdmin(request, response);
+        } else if ("delete".equals(action)) {
+            handleDelete(request, response, currentUser);
         } else {
             response.sendRedirect(request.getContextPath() + "/superadmin/users");
         }
@@ -110,15 +112,6 @@ public class UserManagementServlet extends HttpServlet {
         String admissionNumber = request.getParameter("admission_number");
         String registerNumber = request.getParameter("register_number");
 
-        // Role restriction
-        if (!"academic_admin".equals(role)) {
-            request.setAttribute("error", "Super Admins can only create Academic Admin accounts.");
-            request.setAttribute("createRole", "academic_admin");
-            List<Institution> institutions = institutionDAO.getAllInstitutions();
-            request.setAttribute("institutionList", institutions);
-            request.getRequestDispatcher("/superadmin_create_user.jsp").forward(request, response);
-            return;
-        }
 
         // Validation
         boolean isMissingFields = name == null || name.trim().isEmpty() || email == null || email.trim().isEmpty()
@@ -202,7 +195,6 @@ public class UserManagementServlet extends HttpServlet {
 
         boolean success = userDAO.createUserWithRole(newUser, currentUser.getId());
         if (success) {
-            request.getSession().setAttribute("createdPassword", password.trim());
             response.sendRedirect(request.getContextPath() + "/superadmin/users?success=created");
         } else {
             request.setAttribute("error", "Failed to create user. Please try again.");
@@ -242,6 +234,21 @@ public class UserManagementServlet extends HttpServlet {
         } else {
             response.sendRedirect(request.getContextPath() + "/superadmin/users?error=invalidPassword");
         }
+    }
+
+    private void handleDelete(HttpServletRequest request, HttpServletResponse response, User currentUser)
+            throws IOException {
+        String userId = request.getParameter("userId");
+        // Super Admin cannot delete themselves or other super_admin accounts
+        if (userId != null && !userId.trim().isEmpty() && !userId.equals(currentUser.getId())) {
+            User target = userDAO.getUserById(userId);
+            if (target != null && !"super_admin".equals(target.getRole())) {
+                userDAO.deleteUser(userId);
+                response.sendRedirect(request.getContextPath() + "/superadmin/users?success=deleted");
+                return;
+            }
+        }
+        response.sendRedirect(request.getContextPath() + "/superadmin/users?error=deleteFailed");
     }
 
     private void handleEditAdmin(HttpServletRequest request, HttpServletResponse response) throws IOException {
